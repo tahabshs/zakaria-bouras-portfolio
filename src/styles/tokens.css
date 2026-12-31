@@ -1,0 +1,23 @@
+/* Colours are taken from Zakaria's photos and portfolio. */
+:root {
+  --stage: #0b0908;
+  --bone: #ede3da;
+  --tungsten: #f08a2c;
+  --red: #7d0a0a;
+  --curtain: #8fb2e6;
+  --curtain-deep: #1d2a52;
+  --rosewood: #5a2418;
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--bone);
+  font-family: var(--text);
+}
+
+h1 {
+  font-family: var(--display);
+}
