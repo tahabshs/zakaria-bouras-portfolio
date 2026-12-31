@@ -1,0 +1,170 @@
+{
+  "gap-cable": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2400
+    ]
+  },
+  "gap-cable-tall": {
+    "width": 4000,
+    "height": 6000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "gap-curtain": {
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2400
+    ]
+  },
+  "gap-rehearsal": {
+    "width": 7728,
+    "height": 5152,
+    "widths": [
+      640,
+      1080,
+      1600,
+      2400
+    ]
+  },
+  "gap-residency": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "gap-luzine-1": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "gap-luzine-2": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "gap-luzine-3": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "gap-luzine-4": {
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "portrait-guitar": {
+    "width": 4336,
+    "height": 5776,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "portrait-playing": {
+    "width": 4336,
+    "height": 5776,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "portrait-profile": {
+    "width": 4336,
+    "height": 5776,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "portrait-down": {
+    "width": 4336,
+    "height": 5776,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "portrait-close": {
+    "width": 4336,
+    "height": 5776,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "street": {
+    "width": 768,
+    "height": 960,
+    "widths": [
+      480,
+      768
+    ]
+  },
+  "film-rooftop": {
+    "width": 1080,
+    "height": 1350,
+    "widths": [
+      480,
+      800,
+      1080
+    ]
+  },
+  "workshop-electric": {
+    "width": 596,
+    "height": 262,
+    "widths": [
+      360,
+      560
+    ]
+  },
+  "workshop-acoustic": {
+    "width": 542,
+    "height": 226,
+    "widths": [
+      360,
+      542
+    ]
+  }
+}

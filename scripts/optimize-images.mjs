@@ -1,0 +1,75 @@
+/**
+ * Turns the original photos into web sizes: npm run images -- "path/to/Pictures" [name ...]
+ * The originals are only read. Metadata, including GPS, is dropped, and nothing is ever enlarged.
+ */
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const [source = process.env.PHOTOS, ...only] = process.argv.slice(2);
+if (!source) throw new Error('Give the folder with the original photos.');
+
+const out = 'public/photos';
+const WIDE = [640, 1080, 1600, 2400];
+const TALL = [480, 800, 1200, 1600];
+
+/** `file` is the start of the original's name. `crop` is left, top, width, height as parts of the picture. */
+const photos = [
+  { name: 'gap-cable', file: 'image00002', sizes: WIDE },
+  { name: 'gap-cable-tall', file: 'image00003', sizes: TALL },
+  { name: 'gap-curtain', file: 'image00007', sizes: WIDE },
+  { name: 'gap-rehearsal', file: 'DSCF2449', sizes: WIDE },
+  { name: 'gap-residency', file: '450387663', sizes: [480, 800, 1080] },
+  // Four frames of the same L'Uzine evening. Their logo stays in the picture.
+  { name: 'gap-luzine-1', file: '459459107', sizes: [480, 800, 1080] },
+  { name: 'gap-luzine-2', file: '459486323', sizes: [480, 800, 1080] },
+  { name: 'gap-luzine-3', file: '459557933', sizes: [480, 800, 1080] },
+  { name: 'gap-luzine-4', file: '459656123', sizes: [480, 800, 1080] },
+  { name: 'portrait-guitar', file: 'P1011411', sizes: TALL },
+  { name: 'portrait-playing', file: 'P1011417', sizes: TALL },
+  { name: 'portrait-profile', file: 'P1011418', sizes: TALL },
+  { name: 'portrait-down', file: 'P1011421', sizes: TALL },
+  { name: 'portrait-close', file: 'P1011440', sizes: TALL },
+  { name: 'street', file: '339691866', sizes: [480, 768] },
+  { name: 'film-rooftop', file: '433671988', sizes: [480, 800, 1080] },
+  // Hands and guitars only: the children in these pictures are not shown.
+  { name: 'workshop-electric', file: '446224965', sizes: [360, 560], crop: [0.34, 0.265, 0.66, 0.29] },
+  { name: 'workshop-acoustic', file: '446223713', sizes: [360, 560], crop: [0.4, 0.235, 0.6, 0.25] },
+];
+
+async function find(folder, start) {
+  for (const entry of await readdir(folder, { recursive: true })) {
+    if (path.basename(entry).startsWith(start) && (await stat(path.join(folder, entry))).isFile()) return path.join(folder, entry);
+  }
+  throw new Error(`No photo starts with ${start}`);
+}
+
+async function convert({ name, file, sizes, crop }) {
+  let image = sharp(await readFile(await find(source, file))).rotate();
+  const upright = await image.toBuffer({ resolveWithObject: true });
+  let { width, height } = upright.info;
+  image = sharp(upright.data);
+  if (crop) {
+    const [left, top, w, h] = crop.map((part, i) => Math.round(part * (i % 2 ? height : width)));
+    [width, height] = [Math.min(w, width - left), Math.min(h, height - top)];
+    image = image.extract({ left, top, width, height });
+  }
+  const widths = sizes.filter((size) => size <= width);
+  if (!widths.length || (widths.at(-1) < width && width < sizes.at(-1))) widths.push(width);
+  await Promise.all(widths.flatMap((size) => [
+    image.clone().resize(size).avif({ quality: 52, effort: 3 }).toFile(`${out}/${name}-${size}.avif`),
+    image.clone().resize(size).webp({ quality: 76 }).toFile(`${out}/${name}-${size}.webp`),
+  ]));
+  console.log(name, widths.join(' '));
+  return [name, { width, height, widths }];
+}
+
+await mkdir(out, { recursive: true });
+const manifest = 'src/data/photos.json';
+const known = JSON.parse(await readFile(manifest, 'utf8').catch(() => '{}'));
+for (const photo of photos.filter(({ name }) => !only.length || only.includes(name))) {
+  const [name, info] = await convert(photo);
+  known[name] = info;
+}
+await mkdir('src/data', { recursive: true });
+await writeFile(manifest, `${JSON.stringify(known, null, 2)}\n`);
