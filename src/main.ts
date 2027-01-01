@@ -5,12 +5,15 @@ import './styles/chapters.css';
 import { setUpSound } from './audio/sound';
 import { setUpAbout } from './chapters/about';
 import { setUpCurtain, setUpReel } from './chapters/gap';
+import { setUpGuitar } from './chapters/guitar';
+import { setUpName } from './chapters/name';
 import { setUpScrolling } from './chapters/scroll';
 import { setUpSmear } from './chapters/street';
 import { setUpTitles } from './chapters/titles';
 import { startClock, stillness } from './ticker';
 
 setUpScrolling();
+const guitar = setUpGuitar(setUpName());
 if (!stillness.matches) {
   setUpAbout();
   setUpSmear();
@@ -20,3 +23,4 @@ if (!stillness.matches) {
 }
 setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
 startClock();
+void guitar.load();

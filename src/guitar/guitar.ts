@@ -1,6 +1,7 @@
 import { Group, Mesh } from 'three';
 import { bodyGeometry, polish } from './body';
 import { buildFace } from './face';
+import { joinParts } from './merge';
 import { createMaterials, type Materials } from './materials';
 import { buildNeck } from './neck';
 import { buildStrap } from './strap';
@@ -18,16 +19,17 @@ export class Guitar extends Group {
   /** Holds all parts with the bridge as origin. */
   readonly parts = new Group();
 
-  constructor() {
+  constructor(body = bodyGeometry()) {
     super();
     polish(this.materials.lacquer);
     const { face, knobs, jack } = buildFace(this.materials);
     this.knobs = knobs;
     this.jack = jack;
     this.strap = buildStrap(this.materials);
-    this.parts.add(new Mesh(bodyGeometry(), this.materials.lacquer), face, buildNeck(this.materials), this.strings, this.strap);
+    this.parts.add(new Mesh(body, this.materials.lacquer), face, buildNeck(this.materials), this.strings, this.strap);
     this.parts.position.x = -28;
     this.add(this.parts);
+    joinParts(this.parts, knobs, this.strings);
   }
 
   dispose(): void {
