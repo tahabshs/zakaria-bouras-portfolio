@@ -32,6 +32,14 @@ const photos = [
   { name: 'portrait-close', file: 'P1011440', sizes: TALL },
   { name: 'street', file: '339691866', sizes: [480, 768] },
   { name: 'film-rooftop', file: '433671988', sizes: [480, 800, 1080] },
+  // Pictures that only exist inside Zakaria's portfolio PDF, exported from it.
+  { name: 'film-medina', file: 'pdf-medina', sizes: [640, 1053] },
+  { name: 'film-still', file: 'pdf-film-still', sizes: [480, 694] },
+  { name: 'album-cover', file: 'pdf-cover', sizes: [320, 562] },
+  { name: 'album-head', file: 'pdf-head', sizes: [480, 736] },
+  // The 3D guitar itself, photographed in the browser, for before it loads and where it cannot run.
+  { name: 'guitar-wide', file: 'guitar-wide', sizes: [960, 1440, 2160] },
+  { name: 'guitar-tall', file: 'guitar-tall', sizes: [480, 960] },
   // Hands and guitars only: the children in these pictures are not shown.
   { name: 'workshop-electric', file: '446224965', sizes: [360, 560], crop: [0.34, 0.265, 0.66, 0.29] },
   { name: 'workshop-acoustic', file: '446223713', sizes: [360, 560], crop: [0.4, 0.235, 0.6, 0.25] },
@@ -41,11 +49,13 @@ async function find(folder, start) {
   for (const entry of await readdir(folder, { recursive: true })) {
     if (path.basename(entry).startsWith(start) && (await stat(path.join(folder, entry))).isFile()) return path.join(folder, entry);
   }
-  throw new Error(`No photo starts with ${start}`);
+  return null;
 }
 
 async function convert({ name, file, sizes, crop }) {
-  let image = sharp(await readFile(await find(source, file))).rotate();
+  const original = await find(source, file);
+  if (!original) return null;
+  let image = sharp(await readFile(original)).rotate();
   const upright = await image.toBuffer({ resolveWithObject: true });
   let { width, height } = upright.info;
   image = sharp(upright.data);
@@ -68,8 +78,8 @@ await mkdir(out, { recursive: true });
 const manifest = 'src/data/photos.json';
 const known = JSON.parse(await readFile(manifest, 'utf8').catch(() => '{}'));
 for (const photo of photos.filter(({ name }) => !only.length || only.includes(name))) {
-  const [name, info] = await convert(photo);
-  known[name] = info;
+  const result = await convert(photo);
+  if (result) known[result[0]] = result[1];
 }
 await mkdir('src/data', { recursive: true });
 await writeFile(manifest, `${JSON.stringify(known, null, 2)}\n`);

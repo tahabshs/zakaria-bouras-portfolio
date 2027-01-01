@@ -166,5 +166,54 @@
       360,
       542
     ]
+  },
+  "film-medina": {
+    "width": 1053,
+    "height": 1872,
+    "widths": [
+      640,
+      1053
+    ]
+  },
+  "film-still": {
+    "width": 694,
+    "height": 380,
+    "widths": [
+      480,
+      694
+    ]
+  },
+  "album-cover": {
+    "width": 562,
+    "height": 562,
+    "widths": [
+      320,
+      562
+    ]
+  },
+  "album-head": {
+    "width": 736,
+    "height": 736,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "guitar-wide": {
+    "width": 2160,
+    "height": 1350,
+    "widths": [
+      960,
+      1440,
+      2160
+    ]
+  },
+  "guitar-tall": {
+    "width": 960,
+    "height": 2080,
+    "widths": [
+      480,
+      960
+    ]
   }
 }

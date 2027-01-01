@@ -1,0 +1,119 @@
+/* Colours are taken from Zakaria's photos and portfolio. */
+:root {
+  --stage: #0b0908;
+  --bone: #ede3da;
+  --plaster: #e9dfd6;
+  --ink: #1a1210;
+  --tungsten: #f08a2c;
+  /* The red of his portfolio: deep as a ground, brighter as text on black. */
+  --red: #7d0a0a;
+  --red-lit: #cf1d12;
+  --curtain: #8fb2e6;
+  --curtain-deep: #1d2a52;
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --edge: clamp(20px, 4.2vw, 72px);
+  --body: clamp(1.02rem, 0.96rem + 0.3vw, 1.22rem);
+  --lead: clamp(1.45rem, 1.05rem + 1.7vw, 2.6rem);
+  /* A string: it jumps, then settles slowly. */
+  --string: cubic-bezier(0.1, 0.9, 0.2, 1);
+
+  /* Depth of the page. The hero's name lies behind the guitar, everything else in front of it. */
+  --z-name: 0;
+  --z-stage: 1;
+  --z-ground: 2;
+  --z-cable: 3;
+  --z-content: 4;
+  --z-top: 10;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--stage); -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--bone);
+  font: 400 var(--body) / 1.55 var(--text);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); line-height: 0.92; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; width: 100%; height: auto; }
+picture { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--tungsten); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--tungsten); outline-offset: 5px; border-radius: 2px; }
+
+section { position: relative; }
+/* A finger moving sideways plays the strings, moving up or down it scrolls. */
+[data-stage] { touch-action: pan-y pinch-zoom; }
+.bg { position: absolute; inset: 0; z-index: var(--z-ground); }
+.in { position: relative; z-index: var(--z-content); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.year { font: 600 clamp(1rem, 0.9rem + 0.5vw, 1.35rem) / 1.2 var(--display); font-stretch: 130%; }
+
+.skip { position: fixed; left: var(--edge); top: -80px; z-index: 20; padding: 12px 18px; background: var(--tungsten); color: var(--ink); }
+.skip:focus { top: 12px; }
+
+#stage, #cable { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+#stage { z-index: var(--z-stage); }
+#stage canvas { display: block; opacity: 0; transition: opacity 0.9s; }
+.live #stage canvas { opacity: 1; }
+#cable { z-index: var(--z-cable); }
+
+/* Where the cable passes. Each mark is a point of its path. */
+[data-cable] { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 0; height: 0; pointer-events: none; }
+
+/* A link with a string under it, which is plucked on hover. */
+.pull { position: relative; display: inline-block; padding: 10px 0; text-decoration: none; font-weight: 600; }
+.pull::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform-origin: left;
+  transition: transform 0.7s var(--string), background-color 0.3s;
+}
+.pull:hover::after { background: var(--tungsten); animation: pluck 0.7s linear; }
+@keyframes pluck {
+  0%, 100% { transform: none; }
+  8% { transform: translateY(-4px); } 20% { transform: translateY(4px); } 34% { transform: translateY(-3px); }
+  50% { transform: translateY(2px); } 68% { transform: translateY(-1px); } 84% { transform: translateY(0.5px); }
+}
+
+/* Header */
+.top {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-top); display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px);
+  padding: 14px var(--edge); pointer-events: none; mix-blend-mode: difference; color: #fff;
+}
+/* On coloured grounds the inverted text would turn turquoise. */
+.top.plain { mix-blend-mode: normal; color: var(--bone); }
+.top > * { pointer-events: auto; }
+.top a { text-decoration: none; padding: 10px 0; }
+.top-name { margin-right: auto; font: 700 1.05rem / 1 var(--display); font-stretch: 120%; transition: opacity 0.4s; }
+.js .top:not(.past) .top-name { opacity: 0; visibility: hidden; }
+.top nav { display: flex; gap: clamp(14px, 2.4vw, 36px); font-weight: 550; font-size: 0.98rem; }
+.top nav a { opacity: 0.84; transition: opacity 0.2s; }
+.top nav a:hover, .top nav a[aria-current] { opacity: 1; }
+.sound { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 550; font-size: 0.98rem; }
+.sound[hidden] { display: none; }
+.sound svg { width: 40px; height: 12px; overflow: visible; }
+.sound path { fill: none; stroke: currentColor; stroke-width: 2; }
+
+/* Spotify */
+.player { position: fixed; right: var(--edge); bottom: 20px; z-index: 12; width: min(400px, calc(100vw - 2 * var(--edge))); }
+.player[hidden] { display: none; }
+.player-frame iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; }
+.player-close { position: absolute; right: 0; bottom: calc(100% + 8px); min-height: 44px; padding: 0 18px; background: var(--bone); color: var(--ink); font-weight: 650; border-radius: 22px; }
+
+@media (max-width: 720px) {
+  .top { gap: 16px; padding-block: 8px; transition: transform 0.45s var(--string); }
+  .top.away:not(:focus-within) { transform: translateY(-110%); }
+  .top-name { display: none; }
+  .top nav { margin-right: auto; gap: 15px; font-size: 0.94rem; }
+  .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sound { min-width: 44px; justify-content: end; }
+}

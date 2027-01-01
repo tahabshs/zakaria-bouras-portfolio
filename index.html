@@ -4,15 +4,269 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Zakaria Bouras, Satori Voyage</title>
-    <meta name="description" content="Zakaria Bouras is a Moroccan musician, performer and composer of cinematic, ambient music, recording as Satori Voyage." />
+    <meta name="description" content="Zakaria Bouras is a Moroccan musician, performer and composer of cinematic, ambient music. He records as Satori Voyage." />
+    <meta property="og:title" content="Zakaria Bouras, Satori Voyage" />
+    <meta property="og:description" content="Moroccan musician, performer and composer of cinematic, ambient music." />
+    <meta property="og:type" content="website" />
     <meta name="theme-color" content="#0b0908" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/node_modules/@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js');</script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <a class="skip" href="#about">Skip to content</a>
+
+    <header class="top">
+      <a class="top-name" href="#hero">Zakaria Bouras</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#album">Album</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="sound" type="button" aria-pressed="false" hidden><svg viewBox="0 0 44 12" aria-hidden="true"><path d="M0 6H44" /></svg><span>Sound off</span></button>
+    </header>
+
+    <svg class="hidden" aria-hidden="true"><filter id="smear" x="-15%" width="130%" y="0" height="100%"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
+    <div id="stage" aria-hidden="true"></div>
+    <canvas id="cable" aria-hidden="true"></canvas>
+
     <main>
-      <h1>Zakaria Bouras</h1>
-      <p>Satori Voyage</p>
+      <section id="hero" class="hero" data-stage="hero">
+        <h1 class="hero-name" aria-label="Zakaria Bouras"><span aria-hidden="true">Zakaria</span><span aria-hidden="true">Bouras</span></h1>
+        <photo class="hero-still" name="guitar-wide" tall="guitar-tall" alt="Zakaria's guitar: a black double-cut electric guitar with a white pickguard and a woven strap" sizes="100vw" eager>
+        <div class="in hero-text">
+          <p class="hero-alias">Satori Voyage</p>
+          <p>Musician, performer and composer from Morocco</p>
+          <p class="hero-links"><a class="pull" href="https://open.spotify.com/artist/154wCukZAZqiKNbsU1Umrj" target="_blank" rel="noopener">Listen on Spotify</a></p>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="bg"></div>
+        <photo class="about-profile" name="portrait-profile" alt="Zakaria in profile against a sunlit wall, holding his black and white electric guitar" sizes="(orientation: portrait) 88vw, 46vw">
+        <div class="in about-text">
+          <h2>About</h2>
+          <p class="about-lead">Zakaria is a Moroccan musician, performer and composer dedicated to creating authentic music that reflects his inner world and true self.</p>
+          <p class="about-more">Through cinematic, ambient compositions, he seeks to convey what words cannot, crafting soundscapes that resonate deeply with listeners on an emotional and spiritual level.</p>
+        </div>
+        <photo class="about-close" name="portrait-close" alt="Zakaria looking down into the camera over the neck of his guitar" sizes="(orientation: portrait) 62vw, 26vw">
+        <i data-cable data-from-jack style="--x:57;--y:0;--mx:94"></i>
+        <i data-cable style="--x:53;--y:22;--mx:97.5"></i>
+        <i data-cable style="--x:49.5;--y:48;--mx:97.5;--my:66"></i>
+        <i data-cable style="--x:58;--y:74;--mx:70;--my:77"></i>
+        <i data-cable style="--x:46;--y:90;--mx:14;--my:90"></i>
+      </section>
+
+      <div id="work">
+        <section id="street" class="street">
+          <div class="bg"></div>
+          <div class="in street-grid">
+            <header>
+              <p class="year">2022</p>
+              <h2>Street performances</h2>
+            </header>
+            <p class="smear">In 2022, Zakaria began a personal journey to explore how his music interacts with the world around him.</p>
+            <photo class="street-photo" name="street" alt="Black and white long exposure: Zakaria plays electric guitar in a busy street, under a sign for the kasbah, while the crowd blurs past" sizes="(orientation: portrait) 92vw, 560px">
+            <p class="smear smear-late">His spontaneous playing often created unexpected, meaningful connections with strangers passing by.</p>
+            <div class="street-more">
+              <p>Rooted in improvisation, his music became an act of sharing his deepest emotions, and his profound connection to sound, with those he encountered.</p>
+              <p>Self-funded and independent, the project reflects his dedicated, patient and inquisitive approach to the interplay between sound, emotion and environment.</p>
+            </div>
+          </div>
+          <i data-cable style="--x:30;--y:6;--mx:30"></i>
+          <i data-cable style="--x:5;--y:30;--mx:4"></i>
+          <i data-cable style="--x:42;--y:49;--mx:50;--my:43"></i>
+          <i data-cable style="--x:53;--y:70;--mx:96"></i>
+          <i data-cable style="--x:96;--y:88;--mx:90"></i>
+        </section>
+
+        <section id="film" class="film">
+          <div class="film-roof">
+            <div class="bg"></div>
+            <photo class="film-rooftop" name="film-rooftop" alt="A rooftop in Tangier in full sun: his guitar leans on a white wall beside an amplifier and potted flowers, with the city behind" sizes="(orientation: portrait) 100vw, 48vw">
+            <div class="in film-text">
+              <p class="year">2023</p>
+              <h2>Short film</h2>
+              <p class="film-lead">Filmed on a rooftop in the old medina of Tangier, a setting that inspired the atmosphere of the music.</p>
+              <p>In collaboration with director Yassine Abouhamid and contemporary dancer Karima El Aidaoui, Zakaria created and performed the original soundtrack.</p>
+            </div>
+            <photo class="film-still" name="film-still" alt="Black and white still from the film: Zakaria plays guitar on the rooftop beside a woman in black" sizes="(orientation: portrait) 84vw, 520px">
+            <i data-cable style="--x:97;--y:20;--mx:96"></i>
+            <i data-cable style="--x:97.5;--y:58;--mx:97.5;--my:74"></i>
+            <i data-cable style="--x:52;--y:95;--mx:6;--my:88"></i>
+          </div>
+          <div class="film-riff" data-stage="film">
+            <div class="film-stick">
+              <p class="riff riff-soft">It begins soft and delicate,</p>
+              <p class="riff riff-hard">then evolves into a hardcore guitar riff</p>
+              <p class="riff riff-end">following the progression of the film.</p>
+            </div>
+            <i data-cable style="--x:97.5;--y:12;--mx:97"></i>
+            <i data-cable style="--x:98;--y:80;--mx:97.5"></i>
+            <i data-cable style="--x:60;--y:96;--mx:60"></i>
+            <i data-cable style="--x:8;--y:99.6;--mx:10"></i>
+          </div>
+        </section>
+
+        <section id="gap" class="gap">
+          <div class="bg"></div>
+          <div class="gap-open">
+            <photo class="gap-photo" name="gap-cable" tall="gap-cable-tall" alt="On a dark stage a dancer holds the cable of Zakaria's guitar as he walks ahead of her, barefoot" sizes="100vw">
+            <div class="in gap-title">
+              <p class="year">2024, ongoing</p>
+              <h2>Gap</h2>
+              <p>Musical creation and performance with the Collective 3/3. Directed by Yassine Abouhamid and Éléa Sajous.</p>
+            </div>
+            <i data-cable style="--x:5;--y:0;--mx:2;--my:0"></i>
+            <i data-cable style="--x:3.6;--y:40;--mx:2;--my:66"></i>
+            <i data-cable style="--x:6.4;--y:78.4;--mx:9.8;--my:92.6"></i>
+            <i data-cable style="--x:13;--y:70.5;--mx:9.1;--my:88"></i>
+            <i data-cable style="--x:20.4;--y:58.4;--mx:9.5;--my:78"></i>
+            <i data-cable data-lift style="--x:33.6;--y:43.0;--mx:32.2;--my:67.5"></i>
+            <i data-cable style="--x:36.5;--y:47.5;--mx:35.7;--my:70.1"></i>
+            <i data-cable style="--x:40.8;--y:53.1;--mx:41.5;--my:74.9"></i>
+            <i data-cable style="--x:45.9;--y:57.7;--mx:48.5;--my:78.6"></i>
+            <i data-cable style="--x:51.0;--y:61.5;--mx:54.2;--my:80.7"></i>
+            <i data-cable style="--x:56.5;--y:64.5;--mx:60;--my:81.9"></i>
+            <i data-cable style="--x:61.2;--y:65.3;--mx:65;--my:81.8"></i>
+            <i data-cable style="--x:66.3;--y:64.7;--mx:70.2;--my:80.5"></i>
+            <i data-cable style="--x:71.4;--y:62.0;--mx:74.6;--my:78.4"></i>
+            <i data-cable style="--x:75.2;--y:58.8;--mx:76.5;--my:77.2"></i>
+            <i data-cable style="--x:77.8;--y:55.8;--mx:78.1;--my:76.0"></i>
+          </div>
+          <div class="gap-curtain">
+            <photo class="curtain-dark" name="gap-curtain" alt="" sizes="100vw">
+            <photo class="curtain-lit" name="gap-curtain" alt="Zakaria with his guitar and the dancer, in silhouette against a large blue curtain, looking at each other" sizes="100vw">
+            <p class="in">Contemporary dance, video mapping, poetry and live music intertwine throughout the performance, exploring themes of connection and disconnection.</p>
+          </div>
+          <div class="gap-reel">
+            <i data-cable data-lift style="--x:99;--y:1;--mx:98;--my:2"></i>
+            <i data-cable style="--x:72;--y:18;--mx:70;--my:10"></i>
+            <i data-cable style="--x:18;--y:38;--mx:8;--my:40"></i>
+            <i data-cable style="--x:64;--y:60;--mx:90;--my:62"></i>
+            <i data-cable style="--x:30;--y:82;--mx:95;--my:82"></i>
+            <i data-cable style="--x:3;--y:99;--mx:98;--my:99"></i>
+            <div class="reel-window" tabindex="0" role="region" aria-label="Photos from Gap">
+              <div class="reel-strip">
+                <figure class="r1"><photo name="gap-rehearsal" alt="Rehearsal: the dancer moves in the foreground while Zakaria plays barefoot behind her" sizes="(orientation: portrait) 88vw, 70vw"><figcaption>Rehearsal</figcaption></figure>
+                <figure class="r2"><photo name="gap-luzine-1" alt="Zakaria plays on a wooden stage while the dancer leans back with an open arm" sizes="(orientation: portrait) 76vw, 44vw"><figcaption>At L'Uzine</figcaption></figure>
+                <figure class="r3"><photo name="gap-luzine-2" alt="Zakaria plays beside a white screen with the dancer's shadow bending behind it" sizes="(orientation: portrait) 76vw, 36vw"><figcaption>A dancer behind the screen</figcaption></figure>
+                <figure class="r4"><photo name="gap-luzine-3" alt="Branches and leaves projected over the screens and the performers" sizes="(orientation: portrait) 76vw, 44vw"><figcaption>Video mapping</figcaption></figure>
+                <figure class="r5"><photo name="gap-luzine-4" alt="Zakaria alone in warm light, a listener in silhouette in front of him" sizes="(orientation: portrait) 76vw, 36vw"><figcaption>Live music</figcaption></figure>
+                <figure class="r6"><photo name="gap-residency" alt="Seen from above on a wooden floor: his guitar, notebooks, laptops and a bag from Villa Saint-Louis Ndar" sizes="(orientation: portrait) 76vw, 38vw"><figcaption>Villa Saint-Louis Ndar</figcaption></figure>
+              </div>
+            </div>
+          </div>
+          <div class="in gap-support">
+            <h3>Supported by</h3>
+            <ul>
+              <li>Villa Saint-Louis Ndar</li>
+              <li>Institut français du Sénégal, Saint-Louis</li>
+              <li>Goethe-Institut Marokko</li>
+              <li>L'Uzine, Fondation Touria et Abdelaziz Tazi</li>
+            </ul>
+            <i data-cable style="--x:2;--y:60;--mx:98;--my:50"></i>
+          </div>
+        </section>
+
+        <section id="workshop" class="workshop" data-stage="workshop">
+          <i data-cable style="--x:1.6;--y:6;--mx:98.5;--my:4"></i>
+          <i data-cable style="--x:1.4;--y:50;--mx:98.5;--my:50"></i>
+          <i data-cable style="--x:1.6;--y:92;--mx:98.5;--my:96"></i>
+          <div class="in workshop-top">
+            <p class="year">2024</p>
+            <h2>Strumming into Music</h2>
+          </div>
+          <div class="in strings" role="group" aria-label="Play the strings">
+            <button type="button" data-string="0">E<span> low</span></button>
+            <button type="button" data-string="1">A</button>
+            <button type="button" data-string="2">D</button>
+            <button type="button" data-string="3">G</button>
+            <button type="button" data-string="4">B</button>
+            <button type="button" data-string="5">E<span> high</span></button>
+          </div>
+          <div class="in workshop-text">
+            <p>At the American Language Center in Meknes, Zakaria led a workshop that introduced children to the basics of guitar and music in a fun, interactive environment.</p>
+            <photo name="workshop-electric" alt="A child's hands on Zakaria's black and white electric guitar" sizes="(orientation: portrait) 44vw, 260px">
+            <photo name="workshop-acoustic" alt="A child's hand resting on an acoustic guitar" sizes="(orientation: portrait) 44vw, 260px">
+          </div>
+        </section>
+      </div>
+
+      <section id="album" class="album" data-stage="album">
+        <i data-cable style="--x:1.6;--y:20;--mx:98;--my:10"></i>
+        <i data-cable style="--x:1.8;--y:60;--mx:98.5;--my:60"></i>
+        <i data-cable style="--x:1.6;--y:94;--mx:98;--my:97"></i>
+        <div class="in album-head">
+          <p class="year">6 February 2025, debut album</p>
+          <h2><span class="mirrored" data-text="Mirrors">Mirrors</span><span>Within</span></h2>
+        </div>
+        <div class="in album-body">
+          <div class="album-text">
+            <photo class="album-cover" name="album-cover" alt="Cover of Mirrors Within: white rings like fingerprints on black, torn and folded" sizes="(orientation: portrait) 50vw, 300px">
+            <p>Blending experimental soundscapes with dark ambient textures, Mirrors Within is an atmospheric journey that invites listeners to confront their inner worlds.</p>
+            <p>Entirely self-financed, it delves into self-reflection, personal growth and human emotion, with moments of mystery and of clarity.</p>
+            <p class="credits">Mixed and mastered by @mixedbyevra<br />Artwork by @smaa7i</p>
+          </div>
+          <div class="album-tracks">
+            <ol class="tracks">
+              <li><a data-player="track/2rxDY5OTh6WqEiHK7h0lsp" data-title="Sorrow" href="https://open.spotify.com/track/2rxDY5OTh6WqEiHK7h0lsp" target="_blank" rel="noopener"><span>Sorrow</span><time datetime="PT3M22S">3:22</time></a></li>
+              <li><a data-player="track/4Vb0ANU0WrF009oZNUfcT0" data-title="Grasping" href="https://open.spotify.com/track/4Vb0ANU0WrF009oZNUfcT0" target="_blank" rel="noopener"><span>Grasping</span><time datetime="PT5M10S">5:10</time></a></li>
+              <li><a data-player="track/0b6EplJ7ZHKmCsuWJIElES" data-title="Nostalgia" href="https://open.spotify.com/track/0b6EplJ7ZHKmCsuWJIElES" target="_blank" rel="noopener"><span>Nostalgia</span><time datetime="PT3M7S">3:07</time></a></li>
+              <li><a data-player="track/6QcOjrPtInCMycXTtomTD0" data-title="Lost In Space" href="https://open.spotify.com/track/6QcOjrPtInCMycXTtomTD0" target="_blank" rel="noopener"><span>Lost In Space</span><time datetime="PT2M53S">2:53</time></a></li>
+              <li><a data-player="track/7lFnZb14XCcKGFm0XDtnlo" data-title="Bad Trip" href="https://open.spotify.com/track/7lFnZb14XCcKGFm0XDtnlo" target="_blank" rel="noopener"><span>Bad Trip</span><time datetime="PT3M3S">3:03</time></a></li>
+              <li><a data-player="track/3gcd9VB2awON7kP2XyLbUk" data-title="Hope" href="https://open.spotify.com/track/3gcd9VB2awON7kP2XyLbUk" target="_blank" rel="noopener"><span>Hope</span><time datetime="PT3M57S">3:57</time></a></li>
+              <li><a data-player="track/1x8MMtgQnfKkyW0YwVDab5" data-title="Equanimity" href="https://open.spotify.com/track/1x8MMtgQnfKkyW0YwVDab5" target="_blank" rel="noopener"><span>Equanimity</span><time datetime="PT5M51S">5:51</time></a></li>
+              <li><a data-player="track/5u6UR73g6aFcd71C1FrY0a" data-title="Satori" href="https://open.spotify.com/track/5u6UR73g6aFcd71C1FrY0a" target="_blank" rel="noopener"><span>Satori</span><time datetime="PT2M34S">2:34</time></a></li>
+            </ol>
+            <p><a class="pull" href="https://open.spotify.com/album/7re6eyUkiekLValHSD1aHm" target="_blank" rel="noopener">Open the album on Spotify</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="now" class="now">
+        <div class="bg"></div>
+        <i data-cable style="--x:2.4;--y:8;--mx:96;--my:38"></i>
+        <i data-cable style="--x:30;--y:5;--mx:70;--my:49"></i>
+        <i data-cable style="--x:53;--y:18;--mx:97;--my:60"></i>
+        <i data-cable style="--x:54;--y:60;--mx:96;--my:82"></i>
+        <i data-cable style="--x:50;--y:97;--mx:80;--my:99"></i>
+        <photo class="now-photo" name="portrait-guitar" alt="Zakaria with long wet hair, eyes lowered, holding his guitar upright" sizes="(orientation: portrait) 100vw, 44vw">
+        <div class="in now-text">
+          <h2>New in 2026</h2>
+          <article>
+            <h3>A Distant Star</h3>
+            <p>Single, 9 November</p>
+            <p class="now-links"><a class="pull" data-player="album/0hEyNVF7TWUGOFeMGrCteA" data-title="A Distant Star" href="https://open.spotify.com/album/0hEyNVF7TWUGOFeMGrCteA" target="_blank" rel="noopener">Listen<span class="hidden"> to A Distant Star</span></a> <a class="pull" href="https://www.youtube.com/watch?v=x1xZOdLAtbg" target="_blank" rel="noopener">Watch<span class="hidden"> A Distant Star on YouTube</span></a></p>
+          </article>
+          <article>
+            <h3>Maze Bound</h3>
+            <p>Single, 30 April</p>
+            <p class="now-links"><a class="pull" data-player="album/53aGVxL2Bu5LOhwaDXDFkn" data-title="Maze Bound" href="https://open.spotify.com/album/53aGVxL2Bu5LOhwaDXDFkn" target="_blank" rel="noopener">Listen<span class="hidden"> to Maze Bound</span></a> <a class="pull" href="https://www.youtube.com/watch?v=p4odutqTroA" target="_blank" rel="noopener">Watch<span class="hidden"> Maze Bound on YouTube</span></a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" data-stage="contact">
+        <i data-cable data-to-jack style="--x:62;--y:8;--mx:60;--my:2"></i>
+        <div class="in contact-in">
+          <h2>Write to Zakaria</h2>
+          <p><a class="mail" href="mailto:zaka.earth@gmail.com">zaka.earth<wbr />@gmail.com</a></p>
+          <ul>
+            <li><a class="pull" href="https://www.instagram.com/satorivoyagemusic/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="pull" href="https://open.spotify.com/artist/154wCukZAZqiKNbsU1Umrj" target="_blank" rel="noopener">Spotify</a></li>
+            <li><a class="pull" href="https://www.youtube.com/@Satorivoyage" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
+      </section>
     </main>
+
+    <aside class="player" aria-label="Spotify player" hidden>
+      <div class="player-frame"></div>
+      <button type="button" class="player-close">Close<span class="hidden"> player</span></button>
+    </aside>
   </body>
 </html>
