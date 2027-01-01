@@ -1,10 +1,17 @@
-import { near, travelled } from '../layout';
+import { near, travelled, view } from '../layout';
 import { onTick } from '../ticker';
 import { pick } from './dom';
 
 /** Gap: the pointer carries a light over the curtain. Without one, the light wanders on its own. */
 export function setUpCurtain(): void {
   const curtain = pick('.gap-curtain');
+  // The dark around the light is one small picture, which the graphics card only has to move.
+  const night = curtain.querySelector<HTMLCanvasElement>('.curtain-night')!;
+  const ctx = night.getContext('2d')!;
+  const shade = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (const [at, dark] of [[0, 0], [0.08, 0], [0.135, 0.42], [0.195, 0.87], [1, 0.87]]) shade.addColorStop(at, `rgb(3 5 12 / ${dark})`);
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, 256, 256);
   const light = { x: 0.62, y: 0.4 };
   const goal = { ...light };
   let touched = -10;
@@ -23,8 +30,7 @@ export function setUpCurtain(): void {
     const follow = 1 - Math.exp(-delta * (time - touched > 4 ? 1.2 : 6));
     light.x += (goal.x - light.x) * follow;
     light.y += (goal.y - light.y) * follow;
-    curtain.style.setProperty('--lx', `${(light.x * 100).toFixed(2)}%`);
-    curtain.style.setProperty('--ly', `${(light.y * 100).toFixed(2)}%`);
+    night.style.transform = `translate(${(light.x * view.width).toFixed(1)}px, ${(light.y * view.height).toFixed(1)}px)`;
   });
 }
 

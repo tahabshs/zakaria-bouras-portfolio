@@ -56,14 +56,15 @@ html:not(.js) .hero-text, .unstaged .hero-text { position: relative; top: 0; }
 
 /* ---- 2023: from soft to hard ---- */
 .film-roof { position: relative; color: #f3ede4; min-height: 130vh; }
-.film-roof .bg { background: linear-gradient(#2a5aa0, #17305f 62%, #0b0908); }
+/* Fades further down the page are one-pixel-wide pictures: the first CSS gradient makes the graphics card stop for a moment. */
+.film-roof .bg { background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAACACAIAAABFm5SjAAAAZElEQVR42p2PwQ2AMAwDrYzDSEzHpDkeTUsaFYT6PMe2HB3nZQKTMJBJJCZYhZM/aYybCreOmXtms2PaqMXmptfN4u3Pnx1jU+9wAzfhJnn0B4cGPNz94d3Kp+xnHx7/eMmP7A3tfOIbuS03WAAAAABJRU5ErkJggg==') 0 0 / 100% 100% no-repeat; }
 .film-rooftop { position: relative; z-index: var(--z-ground); width: 48vw; }
 .film-rooftop img { max-height: 120vh; object-fit: cover; }
 .film-text { position: absolute; left: 54vw; right: var(--edge); top: clamp(110px, 20vh, 200px); }
 .film h2 { font-size: clamp(3.4rem, 9vw, 9.6rem); font-weight: 240; font-stretch: 150%; line-height: 0.84; margin: 0.16em 0 0.4em; }
 .film-text p:not(.year) { max-width: 32em; }
 .film-text .film-lead { font-size: clamp(1.25rem, 1.8vw, 1.75rem); line-height: 1.3; margin-bottom: 1.1em; }
-.film-rooftop::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(#0b0908a6, transparent); }
+.film-rooftop::after { content: ''; position: absolute; inset: 0 0 auto; height: 130px; background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAgCAYAAADT5RIaAAAAIElEQVR42mPg5uRYxsTAwPCbiYGB4RechZ9LrDrKTQEAjbIfWzz0H2wAAAAASUVORK5CYII=') 0 0 / 100% 100% no-repeat; }
 .film-still { position: absolute; z-index: var(--z-content); right: 10vw; bottom: 0; width: min(36vw, 560px); }
 .film-riff { position: relative; height: 320vh; }
 .film-stick { position: sticky; top: 0; z-index: var(--z-content); height: 100vh; height: 100svh; }
@@ -81,8 +82,8 @@ html:not(.js) .hero-text, .unstaged .hero-text { position: relative; top: 0; }
 .gap-curtain { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #03050c; z-index: var(--z-content); }
 .gap-curtain picture { position: absolute; inset: 0; }
 .gap-curtain img { height: 100%; object-fit: cover; }
-.curtain-dark img { filter: brightness(0.16) saturate(0.8); }
-.js .curtain-lit { -webkit-mask: radial-gradient(circle var(--beam, 34vmax) at var(--lx, 62%) var(--ly, 40%), #000 30%, transparent 72%); mask: radial-gradient(circle var(--beam, 34vmax) at var(--lx, 62%) var(--ly, 40%), #000 30%, transparent 72%); }
+.curtain-night { --size: 250vmax; position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2); width: var(--size); height: var(--size); will-change: transform; }
+html:not(.js) .curtain-night { display: none; }
 .gap-curtain p { position: absolute; left: var(--edge); bottom: clamp(28px, 7vh, 80px); width: min(21em, 84vw); font-size: var(--lead); line-height: 1.2; font-weight: 500; text-shadow: 0 0 24px #03050c, 0 1px 8px #03050c; }
 
 .gap-reel { position: relative; z-index: var(--z-content); }
@@ -138,16 +139,15 @@ html:not(.js) .hero-text, .unstaged .hero-text { position: relative; top: 0; }
 /* ---- Gentle Tides: the photos are as dark as the page, so they lie in it without an edge ---- */
 .tides { display: grid; grid-template-columns: 38vw minmax(0, 1fr); column-gap: 10vw; padding: 0 var(--edge) 18vh; color: #e6e8f2; }
 .tides .bg { background: var(--stage); }
-.tides-wide, .tides-tall { position: relative; z-index: var(--z-ground); mix-blend-mode: lighten; -webkit-mask: linear-gradient(90deg, transparent, #000 13%, #000 92%, transparent), var(--fade); mask: linear-gradient(90deg, transparent, #000 13%, #000 92%, transparent), var(--fade); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.tides picture img { filter: brightness(1.26) contrast(1.08); }
-.tides-wide { grid-column: 1 / 3; width: min(100vw, 1600px); justify-self: end; margin-right: calc(-1 * var(--edge)); --fade: linear-gradient(#000 72%, transparent); }
+.tides-wide, .tides-tall { position: relative; z-index: var(--z-ground); }
+.tides-wide { grid-column: 1 / 3; width: min(100vw, 1600px); justify-self: end; margin-right: calc(-1 * var(--edge)); }
 .tide { grid-column: 1 / 3; margin-top: -25vw; font-size: clamp(4rem, 15.4vw, 17rem); font-weight: 170; font-stretch: 104%; line-height: 0.82; letter-spacing: -0.01em; }
 .tide span { display: block; width: max-content; }
 .tide span + span { margin-left: 17vw; }
 .tide b { display: inline-block; font-weight: inherit; }
 .tide.moves b { animation: tide 6.4s ease-in-out calc(var(--i) * 0.42s - 9s) infinite; }
 @keyframes tide { 0%, 100% { transform: translateY(-0.055em); } 50% { transform: translateY(0.055em); } }
-.tides-tall { grid-column: 1; margin-top: 20vh; --fade: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
+.tides-tall { grid-column: 1; margin-top: 20vh; }
 .tides-text { grid-column: 2; align-self: center; padding-top: 16vh; }
 .tides-text .year { color: var(--curtain); margin-bottom: 1em; }
 .tides-text p:last-child { font-size: var(--lead); line-height: 1.22; font-weight: 500; max-width: 17em; }
@@ -157,7 +157,7 @@ html:not(.js) .hero-text, .unstaged .hero-text { position: relative; top: 0; }
 .album-head { height: 115vh; height: 115svh; padding-top: 15vh; }
 .album h2 { font-size: clamp(3.6rem, 13.4vw, 15rem); font-weight: 800; font-stretch: 92%; line-height: 0.76; text-transform: uppercase; margin-top: 0.14em; }
 .album h2 span { display: block; }
-.album h2 .mirrored::after { content: attr(data-text) / ''; display: block; transform: scaleY(-1); opacity: 0.34; margin-top: 0.03em; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); }
+.album h2 .mirrored::after { content: attr(data-text) / ''; display: block; transform: scaleY(-1); margin-top: 0.03em; color: transparent; background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAwCAYAAADQMxCBAAAAHklEQVR42mN4+/gWAxMDAwMTKsGIRYwkJRQbQBs7AM6pA2BNGfTnAAAAAElFTkSuQmCC') 0 0 / 100% 100% text; }
 .album h2 span:last-child { color: #d8b93c; font-size: 0.62em; margin-top: 0.1em; font-stretch: 130%; }
 .album-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8vw; }
 .album-text > * + p { margin-top: 1.2em; }
@@ -250,7 +250,6 @@ html:not(.js) .contact, .unstaged .contact { min-height: 70vh; }
   .gap-title { left: var(--edge); right: var(--edge); width: auto; top: 72px; }
   .gap-title h2 { font-size: 29vw; font-stretch: 126%; }
   .gap-title p:last-child { max-width: 24em; }
-  .curtain-lit, .curtain-dark { --beam: 40vmax; }
   .gap-curtain img { object-position: 42% 50%; }
   .reel-window { padding: 11vh 0; scroll-snap-type: x proximity; }
   .reel-strip { gap: 24px; }

@@ -31,7 +31,6 @@
       <svg viewBox="0 0 26 20" aria-hidden="true"><path class="horn" d="M1 7h4l6-5v16l-6-5H1z" /><path class="cross" d="M16 6.5l7 7m0-7l-7 7" /><path class="bar" d="M15.5 4v12" /><path class="bar" d="M19.5 4v12" /><path class="bar" d="M23.5 4v12" /></svg><span>Turn sound on</span><span class="hidden"></span>
     </button>
 
-    <svg class="hidden" aria-hidden="true"><filter id="smear" x="-15%" width="130%" y="0" height="100%"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
     <canvas id="sky" aria-hidden="true"></canvas>
     <div id="stage" aria-hidden="true"></div>
     <canvas id="cable" aria-hidden="true"></canvas>
@@ -141,8 +140,8 @@
             <i data-cable style="--x:77.8;--y:55.8;--mx:78.1;--my:76.0"></i>
           </div>
           <div class="gap-curtain">
-            <photo class="curtain-dark" name="gap-curtain" alt="" sizes="100vw">
-            <photo class="curtain-lit" name="gap-curtain" alt="Zakaria with his guitar and the dancer, in silhouette against a large blue curtain, looking at each other" sizes="100vw">
+            <photo name="gap-curtain" alt="Zakaria with his guitar and the dancer, in silhouette against a large blue curtain, looking at each other" sizes="100vw">
+            <canvas class="curtain-night" width="256" height="256" aria-hidden="true"></canvas>
             <p class="in">Contemporary dance, video mapping, poetry and live music intertwine throughout the performance, exploring themes of connection and disconnection.</p>
           </div>
           <div class="gap-reel">
@@ -236,9 +235,9 @@
           <i data-cable style="--x:4;--y:58;--mx:97;--my:50"></i>
           <i data-cable style="--x:2;--y:80;--mx:97.6;--my:80"></i>
           <i data-cable style="--x:1.8;--y:99;--mx:98;--my:99"></i>
-          <photo class="tides-wide" name="tides-wide" alt="A dark bar: Zakaria looks down at his guitar before a large projection of a sun, clouds and a crescent moon" sizes="(orientation: portrait) 150vw, 100vw">
+          <photo class="tides-wide" name="tides-bar" alt="A dark bar: Zakaria looks down at his guitar before a large projection of a sun, clouds and a crescent moon" sizes="(orientation: portrait) 150vw, 100vw">
           <h2 class="in tide"><span>Gentle</span> <span>Tides</span></h2>
-          <photo class="tides-tall" name="tides-tall" alt="Zakaria plays under a projected eclipse while a second musician kneels over a case of cables and small lights" sizes="(orientation: portrait) 82vw, 38vw">
+          <photo class="tides-tall" name="tides-floor" alt="Zakaria plays under a projected eclipse while a second musician kneels over a case of cables and small lights" sizes="(orientation: portrait) 82vw, 38vw">
           <div class="in tides-text">
             <p class="year">Ambient Listening Session</p>
             <p>A live ambient performance at Otto Bar, Hanoi, as part of the sixth and final Gentle Tides listening session.</p>

@@ -40,9 +40,10 @@ const photos = [
   // The 3D guitar itself, photographed in the browser, for before it loads and where it cannot run.
   { name: 'guitar-wide', file: 'guitar-wide', sizes: [960, 1440, 2160] },
   { name: 'guitar-tall', file: 'guitar-tall', sizes: [480, 960] },
-  // Gentle Tides at Otto Bar, and a frame of the Totem & Friends video.
-  { name: 'tides-wide', file: 'tides-wide', sizes: [640, 1080, 1600] },
-  { name: 'tides-tall', file: 'tides-tall', sizes: [480, 800, 1066] },
+  // Gentle Tides at Otto Bar. `fade` is where the picture has sunk into the dark page: from the left, right, top and bottom, as parts of the picture.
+  { name: 'tides-bar', file: 'tides-wide', sizes: [640, 1080, 1600], fade: [0.13, 0.08, 0, 0.28] },
+  { name: 'tides-floor', file: 'tides-tall', sizes: [480, 800, 1066], fade: [0.13, 0.08, 0.12, 0.16] },
+  // A frame of the Totem & Friends video.
   { name: 'totem', file: 'totem-frame', sizes: [640, 960, 1280] },
   // Covers of the two singles.
   { name: 'cover-star', file: 'cover-star', sizes: [480, 800, 1200, 1600] },
@@ -52,6 +53,26 @@ const photos = [
   { name: 'workshop-acoustic', file: '446223713', sizes: [360, 560], crop: [0.4, 0.235, 0.6, 0.25] },
 ];
 
+/** The colour of the page, --stage in the styles. */
+const STAGE = [11, 9, 8];
+
+/** Brightens a dark photo a little and lets its edges sink into the page. In the picture itself, because masks and blending are slow to draw. */
+async function sink(image, [left, right, top, bottom]) {
+  const { data, info: { width, height, channels } } = await image.removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+  const ramp = (at, start, end) => Math.min(1, start ? at / start : 1, end ? (1 - at) / end : 1);
+  for (let y = 0, i = 0; y < height; y++) {
+    const across = ramp(y / (height - 1), top, bottom);
+    for (let x = 0; x < width; x++, i += channels) {
+      const seen = across * ramp(x / (width - 1), left, right);
+      for (let c = 0; c < 3; c++) {
+        const bright = Math.min(255, Math.max(0, (Math.min(255, data[i + c] * 1.26) - 127.5) * 1.08 + 127.5));
+        data[i + c] = Math.round(STAGE[c] + Math.max(0, bright - STAGE[c]) * seen);
+      }
+    }
+  }
+  return sharp(data, { raw: { width, height, channels } });
+}
+
 async function find(folder, start) {
   for (const entry of await readdir(folder, { recursive: true })) {
     if (path.basename(entry).startsWith(start) && (await stat(path.join(folder, entry))).isFile()) return path.join(folder, entry);
@@ -59,7 +80,7 @@ async function find(folder, start) {
   return null;
 }
 
-async function convert({ name, file, sizes, crop }) {
+async function convert({ name, file, sizes, crop, fade }) {
   const original = await find(source, file);
   if (!original) return null;
   let image = sharp(await readFile(original)).rotate();
@@ -71,6 +92,7 @@ async function convert({ name, file, sizes, crop }) {
     [width, height] = [Math.min(w, width - left), Math.min(h, height - top)];
     image = image.extract({ left, top, width, height });
   }
+  if (fade) image = await sink(image, fade);
   const widths = sizes.filter((size) => size <= width);
   if (!widths.length || (widths.at(-1) < width && width < sizes.at(-1))) widths.push(width);
   await Promise.all(widths.flatMap((size) => [
