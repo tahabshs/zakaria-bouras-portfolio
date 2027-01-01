@@ -1,6 +1,7 @@
 import { strike } from '../audio/sound';
 import { rectOf, travelled, view } from '../layout';
 import { signal } from '../signal';
+import { pacekeeper } from '../stage/pace';
 import type { Chapter } from '../stage/poses';
 import type { Stage } from '../stage/stage';
 import { onTick, stillness, type Tick } from '../ticker';
@@ -79,12 +80,15 @@ export function setUpGuitar(onPlay: (index: number) => void) {
     return touch.matches && time - stirred > 1.4;
   };
 
+  const keepPace = pacekeeper((step) => stage!.sharpen(step));
+
   const update = (tick: Tick) => {
     const { time, delta, scroll } = tick;
     active = findActive();
     if (!stage || !active || resting(tick)) return;
     const [enter, leave] = spans[active.chapter];
     const progress = active.chapter === 'hero' ? scroll / Math.max(1, rectOf(active.element).height - view.height) : travelled(active.element, enter, leave);
+    keepPace(delta, active.chapter);
     stage.drive = signal.drive;
     stage.render({ time, delta, chapter: active.chapter, progress, pointer, still: stillness.matches, drift: !touch.matches });
   };

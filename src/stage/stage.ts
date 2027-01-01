@@ -33,6 +33,7 @@ export class Stage {
   /** How distorted the amplifier is, from 0 to 1. Turns the volume knob and roughens the strings. */
   drive = 0;
   private readonly renderer: WebGLRenderer;
+  private readonly fullRatio: number;
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(30, 1, 1, 500);
   private readonly key = new SpotLight('#ffe2c4', 0, 0, 0.5, 0.9, 1.8);
@@ -78,7 +79,8 @@ export class Stage {
     this.guitar = guitar;
     const small = Math.min(innerWidth, innerHeight) < 600;
     this.renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
+    this.fullRatio = Math.min(devicePixelRatio, small ? 1.75 : 2);
+    this.renderer.setPixelRatio(this.fullRatio);
     // Looking for shader errors makes the browser wait for the graphics card.
     this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.renderer.toneMapping = ACESFilmicToneMapping;
@@ -100,6 +102,12 @@ export class Stage {
     const changed = this.resized;
     this.resized = false;
     return changed || !this.born || performance.now() / 1000 - this.born < 3 || this.guitar.strings.moving;
+  }
+
+  /** Draws with a share of the full number of pixels, for a device that cannot keep up. */
+  sharpen(share: number): void {
+    this.renderer.setPixelRatio(Math.max(0.75, this.fullRatio * share));
+    this.resized = true;
   }
 
   get portrait(): boolean {
