@@ -5,6 +5,7 @@ import './styles/chapters.css';
 import { setUpSound } from './audio/sound';
 import { setUpAbout } from './chapters/about';
 import { setUpCable } from './chapters/cable';
+import { setUpFilm } from './chapters/film';
 import { setUpCurtain, setUpReel } from './chapters/gap';
 import { setUpGuitar } from './chapters/guitar';
 import { setUpName } from './chapters/name';
@@ -15,6 +16,7 @@ import { startClock, stillness } from './ticker';
 
 setUpScrolling();
 const guitar = setUpGuitar(setUpName());
+setUpFilm(stillness.matches ? () => {} : guitar.play);
 if (!stillness.matches) {
   setUpAbout();
   setUpSmear();
