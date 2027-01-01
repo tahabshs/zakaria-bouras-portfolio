@@ -7,9 +7,9 @@
 /* A picture of the guitar, until the real one is ready or when it cannot be shown. */
 .hero-still { position: absolute; inset: 0; z-index: var(--z-stage); overflow: hidden; transition: opacity 1.2s, filter 1.2s; }
 .hero-still img { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 100%; height: auto; max-width: none; }
-.js:not(.unstaged) .hero-still { filter: brightness(0.55); }
+.js:not(.unstaged) .hero-still { filter: brightness(0.72); }
 .live .hero-still { opacity: 0; }
-.hero-text { position: absolute; right: var(--edge); top: 29%; width: min(300px, 40vw); text-align: right; }
+.hero-text { position: absolute; right: var(--edge); top: calc(clamp(58px, 9vh, 96px) + min(17.6vw, 40svh) * 0.76 + 16px); width: min(300px, 40vw); text-align: right; }
 .hero-alias { font: 700 clamp(1.3rem, 2.1vw, 2rem) / 1 var(--display); font-stretch: 130%; margin-bottom: 10px; }
 
 /* Text that may cross the white pickguard turns dark there. */
@@ -156,6 +156,8 @@ html:not(.js) .contact, .unstaged .contact { min-height: 70vh; }
 .mail { display: block; font: 760 clamp(2rem, 8.1vw, 9.4rem) / 1 var(--display); font-stretch: 84%; letter-spacing: -0.01em; text-decoration: none; padding: 0.14em 0; transition: font-stretch 0.6s var(--string), color 0.2s; }
 .mail:hover { font-stretch: 92%; color: var(--tungsten); }
 .contact ul { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 1.15rem; }
+
+@media (max-width: 1240px) { .gap-title { top: 3.4vw; width: 32%; } .gap-title p:last-child { font-size: 0.98rem; line-height: 1.4; } }
 
 /* ---- Upright screens get their own compositions ---- */
 @media (orientation: portrait), (max-width: 720px) {
