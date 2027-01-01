@@ -4,6 +4,7 @@ import './styles/base.css';
 import './styles/chapters.css';
 import { setUpSound } from './audio/sound';
 import { setUpAbout } from './chapters/about';
+import { setUpCable } from './chapters/cable';
 import { setUpCurtain, setUpReel } from './chapters/gap';
 import { setUpGuitar } from './chapters/guitar';
 import { setUpName } from './chapters/name';
@@ -21,6 +22,7 @@ if (!stillness.matches) {
   setUpReel();
   void document.fonts.ready.then(setUpTitles);
 }
+setUpCable(guitar.jack);
 setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
 startClock();
 void guitar.load();
