@@ -1,5 +1,4 @@
-import { note } from '../audio/sound';
-import { OPEN_STRINGS } from '../audio/synth';
+import { strike } from '../audio/sound';
 import { rectOf, travelled, view } from '../layout';
 import { signal } from '../signal';
 import type { Chapter } from '../stage/poses';
@@ -28,13 +27,17 @@ export function setUpGuitar(onPlay: (index: number) => void) {
   let active: Scene | null = null;
   let previous: Point | null = null;
 
-  const play = (index: number, power = 0.7) => {
+  /** Moves a string without a sound of its own. */
+  const show = (index: number, power = 0.7) => {
     stage?.pluck(index, power);
-    note(OPEN_STRINGS[index] + (active?.chapter === 'hero' ? 12 : 0), 0.35 + power * 0.5, signal.drive);
     const button = buttons[index];
     button.classList.add('played');
     window.setTimeout(() => button.classList.remove('played'), 180);
     onPlay(index);
+  };
+  const play = (index: number, power = 0.7) => {
+    show(index, power);
+    strike(index, power, active?.chapter === 'hero' || active?.chapter === 'contact' ? 1 : 0);
   };
 
   /** The guitar chapter that fills most of the window. All others cover the stage. */
@@ -106,6 +109,7 @@ export function setUpGuitar(onPlay: (index: number) => void) {
   return {
     load,
     play,
+    show,
     ripple: () => stage?.ripple(),
     /** The plug, but only in the chapters that show it. */
     jack: (): Point | null => (stage && active && (active.chapter === 'hero' || active.chapter === 'contact') ? stage.jack() : null),

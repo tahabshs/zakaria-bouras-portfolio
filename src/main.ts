@@ -26,7 +26,7 @@ if (!stillness.matches) {
   void document.fonts.ready.then(setUpTitles);
 }
 setUpCable(guitar.jack);
-setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
+setUpSound(document.querySelector<HTMLButtonElement>('.sound')!, stillness.matches ? () => {} : guitar.show);
 setUpPlayer(guitar.ripple);
 startClock();
 void guitar.load();

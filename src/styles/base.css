@@ -87,7 +87,7 @@ section { position: relative; }
 /* Header */
 .top {
   position: fixed; inset: 0 0 auto; z-index: var(--z-top); display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px);
-  padding: 14px var(--edge); pointer-events: none; mix-blend-mode: difference; color: #fff;
+  padding: 12px calc(var(--edge) + 11.2rem + clamp(14px, 2.4vw, 36px)) 12px var(--edge); pointer-events: none; mix-blend-mode: difference; color: #fff;
 }
 /* On coloured grounds the inverted text would turn turquoise. */
 .top.plain { mix-blend-mode: normal; color: var(--bone); }
@@ -98,10 +98,24 @@ section { position: relative; }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 36px); font-weight: 550; font-size: 0.98rem; }
 .top nav a { opacity: 0.84; transition: opacity 0.2s; }
 .top nav a:hover, .top nav a[aria-current] { opacity: 1; }
-.sound { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 550; font-size: 0.98rem; }
+
+/* The sound switch: bright as long as it is off, with moving bars once it is on. */
+.sound {
+  position: fixed; top: 12px; right: var(--edge); z-index: var(--z-top); display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 11.2rem; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--tungsten); color: var(--ink); font-weight: 680; font-size: 0.98rem;
+  box-shadow: 0 0 0 2px var(--tungsten); transition: background-color 0.3s, color 0.3s, scale 0.5s var(--string), bottom 0.4s var(--string);
+}
 .sound[hidden] { display: none; }
-.sound svg { width: 40px; height: 12px; overflow: visible; }
-.sound path { fill: none; stroke: currentColor; stroke-width: 2; }
+.sound:hover { background: var(--bone); }
+.sound:active { scale: 0.95; }
+.sound.on { background: var(--stage); color: var(--bone); }
+.sound svg { width: 26px; height: 20px; overflow: visible; }
+.sound path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sound .horn { fill: currentColor; }
+.sound .bar { display: none; stroke: var(--tungsten); transform-origin: 50% 50%; transform-box: fill-box; animation: level 0.9s ease-in-out infinite alternate; }
+.sound .bar:nth-of-type(4) { animation-duration: 0.62s; } .sound .bar:nth-of-type(5) { animation-duration: 1.15s; }
+.sound.on .bar { display: block; } .sound.on .cross { display: none; }
+@keyframes level { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
 
 /* Spotify */
 .player { position: fixed; right: var(--edge); bottom: 20px; z-index: 12; width: min(400px, calc(100vw - 2 * var(--edge))); }
@@ -110,10 +124,12 @@ section { position: relative; }
 .player-close { position: absolute; right: 0; bottom: calc(100% + 8px); min-height: 44px; padding: 0 18px; background: var(--bone); color: var(--ink); font-weight: 650; border-radius: 22px; }
 
 @media (max-width: 720px) {
-  .top { gap: 16px; padding-block: 8px; transition: transform 0.45s var(--string); }
+  .top { gap: 16px; padding: 8px var(--edge); transition: transform 0.45s var(--string); }
   .top.away:not(:focus-within) { transform: translateY(-110%); }
   .top-name { display: none; }
   .top nav { margin-right: auto; gap: 15px; font-size: 0.94rem; }
-  .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sound { min-width: 44px; justify-content: end; }
+  /* Within reach of the thumb, and always in sight. */
+  .sound { top: auto; right: auto; left: var(--edge); bottom: calc(20px + env(safe-area-inset-bottom)); min-height: 52px; min-width: 0; padding: 0 22px; border-radius: 26px; font-size: 1.05rem; }
+  .sound.on { box-shadow: 0 0 0 2px var(--bone); }
+  body:has(.player:not([hidden])) .sound { bottom: calc(180px + env(safe-area-inset-bottom)); }
 }

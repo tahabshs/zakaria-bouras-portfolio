@@ -1,18 +1,15 @@
-import { note } from '../audio/sound';
+import { strikeAt } from '../audio/sound';
 import { Cable } from '../cable/cable';
 import type { Point } from '../cable/path';
 import { signal } from '../signal';
 import { onTick, stillness } from '../ticker';
-
-/** Notes that sound good together in any order, low to high. */
-const SCALE = [40, 47, 50, 52, 55, 57, 59, 62, 64, 66, 69, 71];
 
 export function setUpCable(jack: () => Point | null): void {
   const canvas = document.querySelector<HTMLCanvasElement>('#cable')!;
   const marks = [...document.querySelectorAll<HTMLElement>('[data-cable]')];
   const cable = new Cable(canvas, marks, () => stillness.matches);
   cable.jack = jack;
-  cable.onPluck = (height, power) => note(SCALE[Math.round(Math.min(1, Math.max(0, height)) * (SCALE.length - 1))], 0.25 + power * 0.45, signal.drive);
+  cable.onPluck = strikeAt;
 
   new ResizeObserver(() => cable.measure()).observe(document.body);
   addEventListener('resize', () => cable.measure());

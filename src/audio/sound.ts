@@ -1,28 +1,86 @@
-import { Synth } from './synth';
+import { signal } from '../signal';
+import { Band } from './band';
 
-const synth = new Synth();
+let context: AudioContext | null = null;
+let band: Band | null = null;
+let master: GainNode;
 let on = false;
-let next = 0;
+let clock = 0;
+let switchTo: (want: boolean) => void = () => {};
 
-/** Plays a note, if the visitor has turned sound on. */
-export function note(midi: number, velocity?: number, drive?: number): void {
-  if (!on) return;
-  // Strings hit at the same moment follow each other closely, as under a pick. Wild strokes do not pile up.
-  const now = performance.now() / 1000;
-  const start = Math.max(now, next);
-  if (start - now > 0.16) return;
-  next = start + 0.018;
-  synth.play(midi, velocity, drive, start - now);
+/** Whether the visitor hears something right now. */
+export const isSounding = (): boolean => on;
+
+/** Plays a string of the guitar, if the visitor has turned sound on. */
+export function strike(string: number, power: number, octave = 0): void {
+  if (on) band!.strike(string, 0.35 + power * 0.5, context!.currentTime, octave);
 }
 
-/** Off until asked for. */
-export function setUpSound(button: HTMLButtonElement): void {
-  const label = button.querySelector('span')!;
+/** Plays the cable. `height` is 0 at the bottom of the window and 1 at the top. */
+export function strikeAt(height: number, power: number): void {
+  if (on) band!.strikeAt(Math.min(1, Math.max(0, height)), 0.3 + power * 0.4, context!.currentTime);
+}
+
+/** Makes room for a song or a video. Returns what brings the sound back, if it was on. */
+export function makeRoom(): () => void {
+  const was = on;
+  switchTo(false);
+  return () => { if (was) switchTo(true); };
+}
+
+function wake(): void {
+  if (!context) {
+    context = new AudioContext();
+    const even = new DynamicsCompressorNode(context, { threshold: -18, knee: 12, ratio: 3, attack: 0.012, release: 0.3 });
+    const limit = new DynamicsCompressorNode(context, { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.12 });
+    master = new GainNode(context, { gain: 0 });
+    master.connect(even).connect(limit).connect(context.destination);
+    band = new Band(context, master);
+  }
+  void context.resume();
+}
+
+const advance = () => {
+  band!.film = signal.film ? signal.drive : null;
+  band!.advance(context!.currentTime);
+};
+
+/** The switch. Off until asked for. `onString` moves the guitar on stage when the band plays it. */
+export function setUpSound(button: HTMLButtonElement, onString: (string: number, power: number) => void): void {
+  const [label, hint] = button.querySelectorAll('span');
   button.hidden = false;
-  button.addEventListener('click', () => {
-    on = !on;
-    button.setAttribute('aria-pressed', String(on));
-    label.textContent = on ? 'Sound on' : 'Sound off';
-    if (on) [40, 47, 52, 55, 59, 66].forEach((midi, i) => synth.play(midi, 0.5, 0, i * 0.07));
+  let asleep = 0;
+
+  switchTo = (want) => {
+    if (want === on) return;
+    on = want;
+    button.classList.toggle('on', on);
+    label.textContent = on ? 'Sound on' : 'Turn sound on';
+    hint.textContent = on ? ', turn it off' : '';
+    window.clearInterval(clock);
+    window.clearTimeout(asleep);
+    if (!on) {
+      master.gain.setTargetAtTime(0, context!.currentTime, 0.12);
+      asleep = window.setTimeout(() => void context!.suspend(), 900);
+      return;
+    }
+    wake();
+    const now = context!.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setTargetAtTime(0.85, now, 0.08);
+    band!.onString = (string, power, at) => window.setTimeout(() => { if (on) onString(string, power); }, Math.max(0, (at - context!.currentTime) * 1000));
+    band!.begin(now + 0.1);
+    advance();
+    clock = window.setInterval(advance, 50);
+    // A first chord right away, so that it is clear the sound is on.
+    if (!signal.film) for (let i = 0; i < 6; i++) window.setTimeout(() => { if (on) { strike(i, 0.3, 1); onString(i, 0.6); } }, 60 + i * 85);
+  };
+  button.addEventListener('click', () => switchTo(!on));
+
+  // In another tab the music rests.
+  document.addEventListener('visibilitychange', () => {
+    if (!on) return;
+    if (document.hidden) void context!.suspend();
+    else void context!.resume();
   });
 }
