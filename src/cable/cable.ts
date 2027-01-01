@@ -33,7 +33,7 @@ export class Cable {
 
   update({ time, delta, scroll }: Tick): void {
     this.time = time;
-    const goal = scroll + view.height * 0.82;
+    const goal = scroll + view.height * 0.92;
     this.grown = this.still() ? Infinity : Math.abs(goal - this.grown) > view.height * 3 || this.grown === Infinity ? goal : this.grown + (goal - this.grown) * (1 - Math.exp(-delta * 7));
     this.plucks = this.plucks.filter((pluck) => time - pluck.time < 2.4);
     const plug = this.jack?.() ?? null;
