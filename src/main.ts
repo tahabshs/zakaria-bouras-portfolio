@@ -11,12 +11,15 @@ import { setUpGuitar } from './chapters/guitar';
 import { setUpName } from './chapters/name';
 import { setUpPlayer } from './chapters/player';
 import { setUpScrolling } from './chapters/scroll';
+import { setUpSky } from './chapters/sky';
 import { setUpSmear } from './chapters/street';
 import { setUpTitles } from './chapters/titles';
 import { startClock, stillness } from './ticker';
 
 setUpScrolling();
-const guitar = setUpGuitar(setUpName());
+const name = setUpName();
+const flare = setUpSky(name);
+const guitar = setUpGuitar(() => { name.strike(); flare(); });
 setUpFilm(stillness.matches ? () => {} : guitar.play);
 if (!stillness.matches) {
   setUpAbout();

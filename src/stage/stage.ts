@@ -6,7 +6,7 @@ import { Guitar } from '../guitar/guitar';
 import { stringAt } from '../guitar/face';
 import { SCALE } from '../guitar/trace';
 import { mirror, type Mirror } from './mirror';
-import { tall, wide, type Chapter, type Pose } from './poses';
+import { arrival, tall, wide, type Chapter, type Pose } from './poses';
 import { stageReflections } from './reflections';
 
 const STRING_PLANE = 3.6;
@@ -37,11 +37,14 @@ export class Stage {
   private readonly camera = new PerspectiveCamera(30, 1, 1, 500);
   private readonly key = new SpotLight('#ffe2c4', 0, 0, 0.5, 0.9, 1.8);
   private readonly rim = new DirectionalLight('#8fb2e6', 0.9);
+  /** The sun behind the guitar in the opening. It only draws the edges. */
+  private readonly sun = new DirectionalLight('#ff9a48', 0);
   private readonly mirror: Mirror;
   private readonly ray = new Raycaster();
   private readonly plane = new Plane(new Vector3(0, 0, 1), -STRING_PLANE);
   private readonly now: Pose = { from: new Vector3(), to: new Vector3(), up: new Vector3(0, 1, 0) };
   private readonly goal: Pose = { from: new Vector3(), to: new Vector3(), up: new Vector3() };
+  private readonly view: Pose = { from: new Vector3(), to: new Vector3(), up: new Vector3() };
   private readonly sway = new Vector2();
   private readonly point = new Vector3();
   private width = 1;
@@ -49,6 +52,7 @@ export class Stage {
   private chapter: Chapter | null = null;
   private born = 0;
   private resized = false;
+  private entering = false;
 
   /** Prepares everything in small steps, so that the page stays smooth meanwhile. */
   static async create(host: HTMLElement): Promise<Stage> {
@@ -85,7 +89,8 @@ export class Stage {
     this.rim.position.set(40, 14, -20);
     const fill = new DirectionalLight('#ffe7cf', 0.35);
     fill.position.set(10, -20, 50);
-    this.scene.add(this.guitar, this.key, this.key.target, this.rim, fill);
+    this.sun.position.set(6, 16, -34);
+    this.scene.add(this.sun, this.guitar, this.key, this.key.target, this.rim, fill);
     this.resize();
     host.append(this.renderer.domElement);
   }
@@ -131,24 +136,36 @@ export class Stage {
     const connected = this.chapter === chapter || (this.chapter === 'workshop' && chapter === 'album') || (this.chapter === 'album' && chapter === 'workshop');
     const ease = connected && !still ? 1 - Math.exp(-delta * (this.chapter === chapter ? 9 : 5)) : 1;
     for (const part of ['from', 'to', 'up'] as const) this.now[part].lerp(this.goal[part], ease);
+    // Seen for the first time in the opening, the guitar makes an entrance.
+    const age = time - this.born;
+    if (!this.chapter && chapter === 'hero' && !still && progress < 0.15) this.entering = true;
+    this.entering &&= chapter === 'hero' && age < 3.6;
     this.chapter = chapter;
 
     const reach = still ? 0 : 1;
     this.sway.x = damp(this.sway.x, pointer.x * reach, 3, delta);
     this.sway.y = damp(this.sway.y, pointer.y * reach, 3, delta);
-    const distance = this.now.from.distanceTo(this.now.to);
-    this.camera.up.copy(this.now.up);
-    this.camera.position.copy(this.now.from);
-    this.camera.lookAt(this.now.to);
+    const { from, to, up } = this.view;
+    // Slow at first, along the strings, then ever calmer into its place.
+    const t = this.entering ? clamp(age / 3.6, 0, 1) : 1;
+    const arrived = t < 1 ? 1 - (1 - t * t * (3 - 2 * t)) ** 2.2 : 1;
+    from.lerpVectors(arrival.from, this.now.from, arrived);
+    to.lerpVectors(arrival.to, this.now.to, arrived);
+    up.lerpVectors(arrival.up, this.now.up, arrived).normalize();
+    const distance = from.distanceTo(to);
+    this.camera.up.copy(up);
+    this.camera.position.copy(from);
+    this.camera.lookAt(to);
     this.camera.translateX(this.sway.x * distance * 0.09 + (still || !drift ? 0 : Math.sin(time * 0.35) * distance * 0.012));
     this.camera.translateY(this.sway.y * distance * 0.07);
-    this.camera.lookAt(this.now.to);
+    this.camera.lookAt(to);
 
     // The key light crosses the stage once, then follows the pointer a little.
     const entrance = still ? 1 : 1 - (1 - clamp((time - this.born) / 2.6, 0, 1)) ** 3;
     this.key.position.set(lerp(-110, -24, entrance) + this.sway.x * 26, 52 + this.sway.y * 14, 64);
     this.key.target.position.set(lerp(-60, -6, entrance), 0, 0);
     this.key.intensity = 7600 * entrance;
+    this.sun.intensity = damp(this.sun.intensity, chapter === 'hero' ? 9 : 0, 4, delta);
 
     const { strings, knobs } = this.guitar;
     strings.roughness = damp(strings.roughness, this.drive, 6, delta);

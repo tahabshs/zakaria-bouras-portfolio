@@ -1,19 +1,25 @@
-/* ---- Hero: the name fills the stage, the guitar lies over it ---- */
-.hero { height: 100svh; min-height: 560px; }
-.hero-name { position: absolute; inset: 0; z-index: var(--z-name); padding: clamp(58px, 9vh, 96px) var(--edge) var(--edge); display: flex; flex-direction: column; justify-content: space-between; }
-.hero-name > span { display: flex; justify-content: space-between; font-size: min(17.6vw, 40svh); font-weight: 820; font-stretch: 112%; line-height: 0.76; text-transform: uppercase; color: var(--bone); }
-.hero-name > span + span { color: var(--red-lit); font-stretch: 121%; }
+/* ---- Hero: an eclipse, the name in its light, the guitar before it. It stays while the sun comes out ---- */
+.hero { display: grid; height: 190vh; height: 190svh; min-height: 1000px; }
+.hero-name, .hero-text, .hero-still { grid-area: 1 / 1; position: sticky; top: 0; }
+.hero-name { z-index: var(--z-name); height: 100vh; height: 100svh; min-height: 560px; padding: clamp(64px, 9.6vh, 100px) var(--edge) clamp(20px, 4.4vh, 44px); display: flex; flex-direction: column; justify-content: space-between; }
+.hero-name > span { display: flex; justify-content: space-between; font-size: min(20vw, 43svh); font-weight: 840; font-stretch: 113%; line-height: 0.74; text-transform: uppercase; color: var(--bone); }
+.hero-name > span + span { font-stretch: 95%; }
+/* The letters are lit by the eclipse: pale next to it, glowing down to red at the edges of the page. */
+/* The padding holds the round letters, which are a little taller than the line. */
+.hero-name > span { padding-block: 0.06em; margin-block: -0.06em; }
+.lit .hero-name > span { --glow: 50% 165%; background: radial-gradient(circle at var(--glow), #fff4e4 20vw, #f9c98f 34vw, #ee7a28 46vw, #c9260f 60vw) text; color: transparent; }
+.lit .hero-name > span + span { --glow: 50% -65%; }
 .hero-name b { font-weight: inherit; }
-/* A picture of the guitar, until the real one is ready or when it cannot be shown. */
-.hero-still { position: absolute; inset: 0; z-index: var(--z-stage); overflow: hidden; transition: opacity 1.2s, filter 1.2s; }
+/* A picture of the guitar, where the real one cannot be shown. */
+.hero-still { z-index: var(--z-stage); height: 100vh; height: 100svh; overflow: hidden; }
+.js:not(.unstaged) .hero-still { display: none; }
 .hero-still img { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 100%; height: auto; max-width: none; }
-.js:not(.unstaged) .hero-still { filter: brightness(0.72); }
-.live .hero-still { opacity: 0; }
-.hero-text { position: absolute; right: var(--edge); top: calc(clamp(58px, 9vh, 96px) + min(17.6vw, 40svh) * 0.76 + 16px); width: min(300px, 40vw); text-align: right; }
+.hero-text { align-self: start; justify-self: end; margin: calc(clamp(64px, 9.6vh, 100px) + min(20vw, 43svh) * 0.74 + 20px) var(--edge) 0 0; top: calc(clamp(64px, 9.6vh, 100px) + min(20vw, 43svh) * 0.74 + 20px); width: min(300px, 40vw); text-align: right; }
 .hero-alias { font: 700 clamp(1.3rem, 2.1vw, 2rem) / 1 var(--display); font-stretch: 130%; margin-bottom: 10px; }
+html:not(.js) .hero, .unstaged .hero { height: 100vh; height: 100svh; min-height: 560px; }
 
 /* Text that may cross the white pickguard turns dark there. */
-.hero-text, .film-stick, .workshop-top, .contact-in { mix-blend-mode: difference; }
+.film-stick, .workshop-top, .contact-in { mix-blend-mode: difference; }
 
 /* ---- About: the house lights go up ---- */
 .about { color: var(--ink); display: grid; grid-template-columns: 46vw 1fr; column-gap: 9vw; padding-bottom: clamp(90px, 14vh, 180px); }
@@ -132,6 +138,7 @@ html:not(.js) .strings { display: none; }
 .unstaged .strings { align-self: flex-start; margin-bottom: 9vh; }
 html:not(.js) .contact, .unstaged .contact { min-height: 70vh; }
 @media (prefers-reduced-motion: reduce) {
+  html .hero { height: 100vh; height: 100svh; min-height: 560px; }
   html .film-riff { height: 130vh; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01s !important; }
 }
@@ -161,11 +168,13 @@ html:not(.js) .contact, .unstaged .contact { min-height: 70vh; }
 
 /* ---- Upright screens get their own compositions ---- */
 @media (orientation: portrait), (max-width: 720px) {
-  .hero-name { justify-content: flex-start; gap: 2.4vw; padding-top: 74px; }
-  .hero-name > span { font-size: 22.5vw; font-stretch: 84%; line-height: 0.8; }
-  .hero-name > span + span { font-size: 23.4vw; font-stretch: 86%; }
+  .hero-name { justify-content: flex-start; gap: 3vw; padding-top: 74px; }
+  .hero-name > span { font-size: 26.5vw; font-stretch: 84%; line-height: 0.76; }
+  .hero-name > span + span { font-stretch: 74%; }
+  .lit .hero-name > span { --glow: 50% 120vw; background-image: radial-gradient(circle at var(--glow), #fff4e4 66vw, #f9c98f 88vw, #ee7a28 112vw, #c9260f 134vw); }
+  .lit .hero-name > span + span { --glow: 50% 97vw; }
   .hero-still img { width: auto; height: 100%; }
-  .hero-text { top: max(35%, calc(74px + 43vw)); left: var(--edge); right: auto; text-align: left; width: 11em; max-width: 42vw; }
+  .hero-text { --down: calc(74px + 47vw); justify-self: start; margin: var(--down) 0 0 var(--edge); top: var(--down); text-align: left; width: 11em; max-width: 42vw; }
 
   [data-cable] { left: calc(var(--mx, var(--x)) * 1%); top: calc(var(--my, var(--y)) * 1%); }
 

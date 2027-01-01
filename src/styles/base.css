@@ -62,7 +62,10 @@ section { position: relative; }
 .skip { position: fixed; left: var(--edge); top: -80px; z-index: 20; padding: 12px 18px; background: var(--tungsten); color: var(--ink); }
 .skip:focus { top: 12px; }
 
-#stage, #cable { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+#sky, #stage, #cable { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+#sky { z-index: var(--z-name); opacity: 0; transition: opacity 0.5s; }
+.lit #sky { opacity: 1; }
+#sky[hidden] { display: none; }
 #stage { z-index: var(--z-stage); }
 #stage canvas { display: block; opacity: 0; transition: opacity 0.9s; }
 .live #stage canvas { opacity: 1; }

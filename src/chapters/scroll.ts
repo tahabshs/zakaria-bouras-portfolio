@@ -13,11 +13,12 @@ export function setUpScrolling(): void {
   const coloured = [...document.querySelectorAll('.film-roof, .now')];
   let current: HTMLAnchorElement | null = null;
   onTick(({ scroll, speed }) => {
-    top.classList.toggle('past', scroll > view.height * 0.55);
+    top.classList.toggle('past', scroll > view.height * 0.95);
     // On phones the header steps aside while reading on, and returns on the way back.
     if (speed > 0.25 && scroll > view.height * 0.3) top.classList.add('away');
     else if (speed < -0.25 || scroll < view.height * 0.3) top.classList.remove('away');
-    top.classList.toggle('plain', coloured.some((ground) => rectOf(ground).top < 30 && rectOf(ground).bottom > 30));
+    // Before the sun comes out, the sky is coloured too.
+    top.classList.toggle('plain', scroll < view.height * 0.45 || coloured.some((ground) => rectOf(ground).top < 30 && rectOf(ground).bottom > 30));
     const now = links.findLast(({ target }) => rectOf(target).top < view.height * 0.5 && rectOf(target).bottom > view.height * 0.5)?.link ?? null;
     if (now === current) return;
     current?.removeAttribute('aria-current');

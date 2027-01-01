@@ -84,7 +84,7 @@ export function setUpGuitar(onPlay: (index: number) => void) {
     active = findActive();
     if (!stage || !active || resting(tick)) return;
     const [enter, leave] = spans[active.chapter];
-    const progress = active.chapter === 'hero' ? scroll / rectOf(active.element).height : travelled(active.element, enter, leave);
+    const progress = active.chapter === 'hero' ? scroll / Math.max(1, rectOf(active.element).height - view.height) : travelled(active.element, enter, leave);
     stage.drive = signal.drive;
     stage.render({ time, delta, chapter: active.chapter, progress, pointer, still: stillness.matches, drift: !touch.matches });
   };
