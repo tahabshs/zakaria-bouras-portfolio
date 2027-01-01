@@ -132,9 +132,8 @@ export class Stage {
   render({ time, delta, chapter, progress, pointer, still, drift }: StageFrame): void {
     if (!this.born) this.born = time;
     this.aim(chapter, progress);
-    // Between two chapters that touch, the camera travels; otherwise the cut happens out of sight.
-    const connected = this.chapter === chapter || (this.chapter === 'workshop' && chapter === 'album') || (this.chapter === 'album' && chapter === 'workshop');
-    const ease = connected && !still ? 1 - Math.exp(-delta * (this.chapter === chapter ? 9 : 5)) : 1;
+    // Within a chapter the camera travels; the cut to another one happens out of sight.
+    const ease = this.chapter === chapter && !still ? 1 - Math.exp(-delta * 9) : 1;
     for (const part of ['from', 'to', 'up'] as const) this.now[part].lerp(this.goal[part], ease);
     // Seen for the first time in the opening, the guitar makes an entrance.
     const age = time - this.born;

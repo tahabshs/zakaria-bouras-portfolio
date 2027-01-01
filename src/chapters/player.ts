@@ -1,21 +1,20 @@
-import { makeRoom } from '../audio/sound';
+import { giveBack, takeOver } from '../audio/sound';
 
 /** Opens songs in a small Spotify player. Spotify is only contacted after a click; without JavaScript the links simply open. */
 export function setUpPlayer(onOpen: () => void): void {
   const player = document.querySelector<HTMLElement>('.player')!;
   const frame = player.querySelector('.player-frame')!;
   let source: HTMLAnchorElement | null = null;
-  /** Brings the site's own sound back once the song is closed. */
-  let giveBack: (() => void) | null = null;
 
   const close = () => {
+    const inside = player.contains(document.activeElement);
     player.hidden = true;
     frame.replaceChildren();
     source?.classList.remove('playing');
-    source?.focus();
+    // Only when the visitor closes it, not when something else begins to play.
+    if (inside) source?.focus();
     source = null;
-    giveBack?.();
-    giveBack = null;
+    giveBack(close);
   };
   player.querySelector('.player-close')!.addEventListener('click', close);
   player.addEventListener('keydown', ({ key }) => { if (key === 'Escape') close(); });
@@ -33,7 +32,7 @@ export function setUpPlayer(onOpen: () => void): void {
         allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
       }));
       player.hidden = false;
-      giveBack ??= makeRoom();
+      takeOver(close);
       onOpen();
     });
   }

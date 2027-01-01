@@ -8,6 +8,9 @@
   /* The red of his portfolio: deep as a ground, brighter as text on black. */
   --red: #7d0a0a;
   --red-lit: #cf1d12;
+  /* Lamplight and the red jumper of the Totem video. */
+  --lamp: #dfa862;
+  --maroon: #3c0d14;
   --curtain: #8fb2e6;
   --curtain-deep: #1d2a52;
   --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
@@ -94,6 +97,8 @@ section { position: relative; }
 }
 /* On coloured grounds the inverted text would turn turquoise. */
 .top.plain { mix-blend-mode: normal; color: var(--bone); }
+/* In the lamplit room the video passes behind it. */
+.top.plain.dark { color: var(--maroon); background: var(--lamp); }
 .top > * { pointer-events: auto; }
 .top a { text-decoration: none; padding: 10px 0; }
 .top-name { margin-right: auto; font: 700 1.05rem / 1 var(--display); font-stretch: 120%; transition: opacity 0.4s; }
@@ -132,7 +137,10 @@ section { position: relative; }
   .top-name { display: none; }
   .top nav { margin-right: auto; gap: 15px; font-size: 0.94rem; }
   /* Within reach of the thumb, and always in sight. */
-  .sound { top: auto; right: auto; left: var(--edge); bottom: calc(20px + env(safe-area-inset-bottom)); min-height: 52px; min-width: 0; padding: 0 22px; border-radius: 26px; font-size: 1.05rem; }
+  .sound { top: auto; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); min-height: 56px; min-width: 56px; gap: 0; padding: 0 15px; border-radius: 28px; font-size: 1.05rem; }
   .sound.on { box-shadow: 0 0 0 2px var(--bone); }
+  .sound span:not(.hidden) { overflow: hidden; white-space: nowrap; max-width: 9em; padding: 0 6px 0 12px; transition: max-width 0.45s var(--string), padding 0.45s var(--string), opacity 0.2s; }
+  /* Away from the strings only the sign stays, so that it does not lie over the text. */
+  .sound.small span:not(.hidden) { max-width: 0; padding: 0; opacity: 0; }
   body:has(.player:not([hidden])) .sound { bottom: calc(180px + env(safe-area-inset-bottom)); }
 }

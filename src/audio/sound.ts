@@ -21,11 +21,26 @@ export function strikeAt(height: number, power: number): void {
   if (on) band!.strikeAt(Math.min(1, Math.max(0, height)), 0.3 + power * 0.4, context!.currentTime);
 }
 
-/** Makes room for a song or a video. Returns what brings the sound back, if it was on. */
-export function makeRoom(): () => void {
-  const was = on;
+/** A song or a video that plays instead, and whether the site's own sound was on before it. */
+let guest: { stop: () => void; before: boolean } | null = null;
+
+/** Only one thing sounds at a time. `stop` is called as soon as something else begins. */
+export function takeOver(stop: () => void): void {
+  if (guest?.stop === stop) return;
+  const last = guest;
+  guest = null;
+  last?.stop();
+  const before = last?.before ?? on;
   switchTo(false);
-  return () => { if (was) switchTo(true); };
+  guest = { stop, before };
+}
+
+/** The song or video has ended: the site sounds again, if it did before. */
+export function giveBack(stop: () => void): void {
+  if (guest?.stop !== stop) return;
+  const { before } = guest;
+  guest = null;
+  if (before) switchTo(true);
 }
 
 function wake(): void {
@@ -75,7 +90,12 @@ export function setUpSound(button: HTMLButtonElement, onString: (string: number,
     // A first chord right away, so that it is clear the sound is on.
     if (!signal.film) for (let i = 0; i < 6; i++) window.setTimeout(() => { if (on) { strike(i, 0.3, 1); onString(i, 0.6); } }, 60 + i * 85);
   };
-  button.addEventListener('click', () => switchTo(!on));
+  button.addEventListener('click', () => {
+    const last = guest;
+    guest = null;
+    last?.stop();
+    switchTo(!on);
+  });
 
   // In another tab the music rests.
   document.addEventListener('visibilitychange', () => {

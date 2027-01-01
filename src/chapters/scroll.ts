@@ -10,7 +10,9 @@ export function setUpScrolling(): void {
   }
   const top = document.querySelector('.top')!;
   const links = [...top.querySelectorAll<HTMLAnchorElement>('nav a')].map((link) => ({ link, target: document.querySelector<HTMLElement>(link.hash)! }));
-  const coloured = [...document.querySelectorAll('.film-roof, .now')];
+  const sound = document.querySelector('.sound')!;
+  const played = [...document.querySelectorAll('[data-stage]')];
+  const coloured = [...document.querySelectorAll('.film-roof, .totem, .now')];
   let current: HTMLAnchorElement | null = null;
   onTick(({ scroll, speed }) => {
     top.classList.toggle('past', scroll > view.height * 0.95);
@@ -18,7 +20,10 @@ export function setUpScrolling(): void {
     if (speed > 0.25 && scroll > view.height * 0.3) top.classList.add('away');
     else if (speed < -0.25 || scroll < view.height * 0.3) top.classList.remove('away');
     // Before the sun comes out, the sky is coloured too.
-    top.classList.toggle('plain', scroll < view.height * 0.45 || coloured.some((ground) => rectOf(ground).top < 30 && rectOf(ground).bottom > 30));
+    const ground = coloured.find((each) => rectOf(each).top < 30 && rectOf(each).bottom > 30);
+    top.classList.toggle('plain', scroll < view.height * 0.45 || ground !== undefined);
+    top.classList.toggle('dark', ground?.id === 'totem' && !ground.classList.contains('lights-off'));
+    sound.classList.toggle('small', !played.some((stage) => rectOf(stage).top < view.height * 0.4 && rectOf(stage).bottom > view.height * 0.6));
     const now = links.findLast(({ target }) => rectOf(target).top < view.height * 0.5 && rectOf(target).bottom > view.height * 0.5)?.link ?? null;
     if (now === current) return;
     current?.removeAttribute('aria-current');

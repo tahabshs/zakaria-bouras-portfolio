@@ -13,7 +13,9 @@ import { setUpPlayer } from './chapters/player';
 import { setUpScrolling } from './chapters/scroll';
 import { setUpSky } from './chapters/sky';
 import { setUpSmear } from './chapters/street';
+import { setUpPole, setUpTide } from './chapters/tides';
 import { setUpTitles } from './chapters/titles';
+import { setUpVideos } from './chapters/video';
 import { startClock, stillness } from './ticker';
 
 setUpScrolling();
@@ -26,10 +28,13 @@ if (!stillness.matches) {
   setUpSmear();
   setUpCurtain();
   setUpReel();
+  setUpPole();
+  setUpTide();
   void document.fonts.ready.then(setUpTitles);
 }
 setUpCable(guitar.jack);
 setUpSound(document.querySelector<HTMLButtonElement>('.sound')!, stillness.matches ? () => {} : guitar.show);
 setUpPlayer(guitar.ripple);
+setUpVideos();
 startClock();
 void guitar.load();
