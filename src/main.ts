@@ -9,6 +9,7 @@ import { setUpFilm } from './chapters/film';
 import { setUpCurtain, setUpReel } from './chapters/gap';
 import { setUpGuitar } from './chapters/guitar';
 import { setUpName } from './chapters/name';
+import { setUpPlayer } from './chapters/player';
 import { setUpScrolling } from './chapters/scroll';
 import { setUpSmear } from './chapters/street';
 import { setUpTitles } from './chapters/titles';
@@ -26,5 +27,6 @@ if (!stillness.matches) {
 }
 setUpCable(guitar.jack);
 setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
+setUpPlayer(guitar.ripple);
 startClock();
 void guitar.load();
