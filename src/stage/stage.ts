@@ -23,6 +23,8 @@ export interface StageFrame {
   /** Pointer from -1 to 1. */
   pointer: { x: number; y: number };
   still: boolean;
+  /** Whether the camera floats a little by itself. */
+  drift: boolean;
 }
 
 /** One guitar, its lights and its camera, drawn on a transparent canvas behind the page. */
@@ -46,6 +48,7 @@ export class Stage {
   private height = 1;
   private chapter: Chapter | null = null;
   private born = 0;
+  private resized = false;
 
   /** Prepares everything in small steps, so that the page stays smooth meanwhile. */
   static async create(host: HTMLElement): Promise<Stage> {
@@ -87,12 +90,20 @@ export class Stage {
     host.append(this.renderer.domElement);
   }
 
+  /** Changed size, still lit for the first time, or with strings that sound. */
+  get restless(): boolean {
+    const changed = this.resized;
+    this.resized = false;
+    return changed || !this.born || performance.now() / 1000 - this.born < 3 || this.guitar.strings.moving;
+  }
+
   get portrait(): boolean {
     return this.width < this.height;
   }
 
   resize(): void {
     if (this.host.clientWidth === this.width && this.host.clientHeight === this.height) return;
+    this.resized = true;
     this.width = this.host.clientWidth;
     this.height = this.host.clientHeight;
     this.camera.aspect = this.width / this.height;
@@ -113,7 +124,7 @@ export class Stage {
     this.goal.up.lerpVectors(poses[index].up, poses[index + 1].up, eased);
   }
 
-  render({ time, delta, chapter, progress, pointer, still }: StageFrame): void {
+  render({ time, delta, chapter, progress, pointer, still, drift }: StageFrame): void {
     if (!this.born) this.born = time;
     this.aim(chapter, progress);
     // Between two chapters that touch, the camera travels; otherwise the cut happens out of sight.
@@ -129,7 +140,7 @@ export class Stage {
     this.camera.up.copy(this.now.up);
     this.camera.position.copy(this.now.from);
     this.camera.lookAt(this.now.to);
-    this.camera.translateX(this.sway.x * distance * 0.09 + (still ? 0 : Math.sin(time * 0.35) * distance * 0.012));
+    this.camera.translateX(this.sway.x * distance * 0.09 + (still || !drift ? 0 : Math.sin(time * 0.35) * distance * 0.012));
     this.camera.translateY(this.sway.y * distance * 0.07);
     this.camera.lookAt(this.now.to);
 

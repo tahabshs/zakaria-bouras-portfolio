@@ -66,13 +66,24 @@ export function setUpGuitar(onPlay: (index: number) => void) {
   }, { passive: true });
   addEventListener('pointerdown', (event) => { previous = { x: event.clientX, y: event.clientY }; }, { passive: true });
 
-  const update = ({ time, delta, scroll }: Tick) => {
+  const touch = matchMedia('(pointer: coarse)');
+  let shown: Scene | null = null;
+  let stirred = 0;
+  /** To spare a phone's battery, the guitar is only drawn while something happens to it. The album's reflection never rests. */
+  const resting = ({ time, speed }: Tick): boolean => {
+    if (Math.abs(speed) > 0.002 || stage!.restless || active !== shown || active?.chapter === 'album') stirred = time;
+    shown = active;
+    return touch.matches && time - stirred > 1.4;
+  };
+
+  const update = (tick: Tick) => {
+    const { time, delta, scroll } = tick;
     active = findActive();
-    if (!stage || !active) return;
+    if (!stage || !active || resting(tick)) return;
     const [enter, leave] = spans[active.chapter];
     const progress = active.chapter === 'hero' ? scroll / rectOf(active.element).height : travelled(active.element, enter, leave);
     stage.drive = signal.drive;
-    stage.render({ time, delta, chapter: active.chapter, progress, pointer, still: stillness.matches });
+    stage.render({ time, delta, chapter: active.chapter, progress, pointer, still: stillness.matches, drift: !touch.matches });
   };
 
   const load = async () => {
