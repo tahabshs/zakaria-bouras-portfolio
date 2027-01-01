@@ -40,6 +40,13 @@ const photos = [
   // The 3D guitar itself, photographed in the browser, for before it loads and where it cannot run.
   { name: 'guitar-wide', file: 'guitar-wide', sizes: [960, 1440, 2160] },
   { name: 'guitar-tall', file: 'guitar-tall', sizes: [480, 960] },
+  // Gentle Tides at Otto Bar, and a frame of the Totem & Friends video.
+  { name: 'tides-wide', file: 'tides-wide', sizes: [640, 1080, 1600] },
+  { name: 'tides-tall', file: 'tides-tall', sizes: [480, 800, 1066] },
+  { name: 'totem', file: 'totem-frame', sizes: [640, 960, 1280] },
+  // Covers of the two singles.
+  { name: 'cover-star', file: 'cover-star', sizes: [480, 800, 1200, 1600] },
+  { name: 'cover-maze', file: 'cover-maze', sizes: [480, 800, 990] },
   // Hands and guitars only: the children in these pictures are not shown.
   { name: 'workshop-electric', file: '446224965', sizes: [360, 560], crop: [0.34, 0.265, 0.66, 0.29] },
   { name: 'workshop-acoustic', file: '446223713', sizes: [360, 560], crop: [0.4, 0.235, 0.6, 0.25] },
