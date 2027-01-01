@@ -12,7 +12,7 @@ uniform vec2 uLook;
 uniform float uTime, uLit, uStrum, uDawn, uRise;
 /** Age of the last rings in seconds, and their strength. */
 uniform vec2 uRings[4];
-uniform sampler2D uName;
+uniform sampler2D uName, uNoise;
 uniform int uRays;
 out vec4 result;
 
@@ -20,13 +20,12 @@ const vec3 PALE = vec3(1.0, 0.91, 0.78), TUNGSTEN = vec3(0.94, 0.46, 0.12), RED 
 const vec3 PLASTER = vec3(0.914, 0.875, 0.839);
 
 float hash(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+/** Smooth noise, read from a small picture: two layers of it lie next to each other in red and green. */
 float noise(vec3 p) {
   vec3 i = floor(p), f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
-  vec2 o = vec2(0.0, 1.0);
-  return mix(
-    mix(mix(hash(i), hash(i + o.yxx), f.x), mix(hash(i + o.xyx), hash(i + o.yyx), f.x), f.y),
-    mix(mix(hash(i + o.xxy), hash(i + o.yxy), f.x), mix(hash(i + o.xyy), hash(i + o.yyy), f.x), f.y), f.z);
+  vec2 layers = textureLod(uNoise, (i.xy + vec2(37.0, 17.0) * i.z + f.xy + 0.5) / 256.0, 0.0).rg;
+  return mix(layers.x, layers.y, f.z);
 }
 float cloud(vec3 p) { return noise(p) * 0.55 + noise(p * 2.1 + 7.0) * 0.28 + noise(p * 4.3 + 3.0) * 0.17; }
 
@@ -97,7 +96,8 @@ void main() {
   float gathered = 0.0, weight = 1.0;
   for (int i = 0; i < uRays; i++) {
     look -= stride;
-    gathered += texture(uName, look).r * weight;
+    // With a fixed level Windows need not write out the whole loop, which took it seconds.
+    gathered += textureLod(uName, look, 0.0).r * weight;
     weight *= 1.0 - 1.35 / float(uRays);
   }
   gathered /= float(uRays);

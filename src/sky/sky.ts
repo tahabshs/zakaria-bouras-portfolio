@@ -13,6 +13,15 @@ export interface SkyFrame {
   rise: number;
 }
 
+/** 256 by 256 random values. Green holds the next layer, which is red moved by 37 and 17. */
+function grain(): Uint8Array {
+  const random = Uint8Array.from({ length: 65536 }, () => Math.random() * 256);
+  return Uint8Array.from({ length: 131072 }, (_, i) => {
+    const [x, y] = [(i >> 1) & 255, i >> 9];
+    return i & 1 ? random[((y + 17) & 255) * 256 + ((x + 37) & 255)] : random[y * 256 + x];
+  });
+}
+
 /** The sky behind the name: one shader on its own canvas, so that it can appear long before the 3D guitar is ready. */
 export class Sky {
   private readonly gl: WebGL2RenderingContext;
@@ -22,8 +31,18 @@ export class Sky {
   private sun = { x: 0.5, y: 0.5, radius: 0.4 };
   private scale = 1;
 
-  /** Throws where WebGL 2 is missing. */
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly small: boolean) {
+  /** Fails where WebGL 2 is missing. The graphics card prepares the shader by itself meanwhile, so the page never waits for it. */
+  static async create(canvas: HTMLCanvasElement, small: boolean): Promise<Sky> {
+    const sky = new Sky(canvas, small);
+    const { gl, program } = sky;
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await new Promise((resolve) => { setTimeout(resolve, 30); });
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'The sky does not compile');
+    sky.prepare();
+    return sky;
+  }
+
+  private constructor(private readonly canvas: HTMLCanvasElement, private readonly small: boolean) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('No WebGL 2');
     this.gl = gl;
@@ -35,7 +54,10 @@ export class Sky {
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? 'The sky does not compile');
+  }
+
+  private prepare(): void {
+    const { gl, program } = this;
     gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     // One triangle that covers the window.
@@ -43,6 +65,12 @@ export class Sky {
     const corner = gl.getAttribLocation(program, 'at');
     gl.enableVertexAttribArray(corner);
     gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform1i(this.at('uNoise'), 1);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, 256, 256, 0, gl.RG, gl.UNSIGNED_BYTE, grain());
+    for (const key of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, key, gl.LINEAR);
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
   }

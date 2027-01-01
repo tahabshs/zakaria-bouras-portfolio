@@ -17,13 +17,7 @@ export function setUpSky(name: Name): () => void {
   const hero = pick('#hero');
   const [title, text] = [pick('.hero-name'), pick('.hero-text')];
   const touch = matchMedia('(pointer: coarse)').matches;
-  let sky: Sky;
-  try {
-    sky = new Sky(canvas, touch);
-  } catch (error) {
-    console.info('The sky is not available here.', error);
-    return () => {};
-  }
+  let sky: Sky | null = null;
   const look = { x: 0, y: 0 };
   const goal = { x: 0, y: 0 };
   let size = '';
@@ -37,7 +31,7 @@ export function setUpSky(name: Name): () => void {
     const next = `${canvas.clientWidth} ${canvas.clientHeight} ${view.width}`;
     if (next === size) return;
     size = next;
-    sky.resize(placeOf(view.width, view.height, text.offsetTop + text.offsetHeight), name.picture(canvas.clientWidth, canvas.clientHeight));
+    sky!.resize(placeOf(view.width, view.height, text.offsetTop + text.offsetHeight), name.picture(canvas.clientWidth, canvas.clientHeight));
     drawn = -1;
   };
   addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
@@ -46,12 +40,22 @@ export function setUpSky(name: Name): () => void {
     goal.y = 1 - (clientY / innerHeight) * 2;
   }, { passive: true });
 
-  let ready = false;
-  void document.fonts.load('800 100px "Anybody Variable"').finally(() => { ready = true; document.documentElement.classList.add('lit'); });
+  const open = async () => {
+    try {
+      await document.fonts.load('800 100px "Anybody Variable"');
+      // The words are painted first.
+      await new Promise((resolve) => { requestAnimationFrame(() => setTimeout(resolve, 0)); });
+      sky = await Sky.create(canvas, touch);
+      document.documentElement.classList.add('lit');
+    } catch (error) {
+      console.info('The sky is not available here.', error);
+    }
+  };
+  void open();
 
   onTick(({ time, delta, scroll }) => {
     now = time;
-    if (!ready) return;
+    if (!sky) return;
     const length = hero.offsetHeight;
     const gone = scroll > length;
     if (canvas.hidden !== gone) canvas.hidden = gone;
@@ -81,5 +85,5 @@ export function setUpSky(name: Name): () => void {
     sky.render({ time: still ? 20 : time, lit, strum, dawn, look: still ? { x: 0, y: 0 } : look, rise: Math.max(0, scroll - pinned) / view.height });
   });
 
-  return () => { if (!stillness.matches) sky.ring(now, 0.9); };
+  return () => { if (!stillness.matches) sky?.ring(now, 0.9); };
 }
